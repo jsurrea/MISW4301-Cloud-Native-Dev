@@ -11,6 +11,9 @@ sqlalchemy = "*"
 pytz = "*"
 psycopg2 = "*"
 marshmallow-enum = "*"
+cffi = "*"
+pycryptodome = "*"
+bcrypt = "==4.1.1"
 
 [dev-packages]
 
