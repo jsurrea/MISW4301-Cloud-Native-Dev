@@ -19,11 +19,11 @@ class CreateUser(BaseCommand):
         if not self.username or not self.password or not self.email:
             raise BadRequest()
         
-        if re.search(r'\s', self.username) or re.search(r'\W', self.username) or not isinstance(self.username, str):
+        if not isinstance(self.username, str) or re.search(r'\s', self.username) or re.search(r'\W', self.username):
             raise BadRequest()
         
         email_pattern = r'^[a-zA-Z0-9_.+-]+@[a-zA-Z0-9-]+\.[a-zA-Z0-9-.]+$'
-        if not re.match(email_pattern, self.email) or not isinstance(self.email, str):
+        if not isinstance(self.email, str) or not re.match(email_pattern, self.email):
             raise BadRequest()
         
         if not isinstance(self.phoneNumber, str) and self.phoneNumber != None:
@@ -52,6 +52,7 @@ class CreateUser(BaseCommand):
             session.commit()
         except(IntegrityError) as e:
             session.rollback()
+            session.close()
             raise PreconditionFailed()
 
         id = str(user.id)

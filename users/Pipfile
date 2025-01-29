@@ -14,8 +14,9 @@ marshmallow-enum = "*"
 cffi = "*"
 pycryptodome = "*"
 bcrypt = "==4.1.1"
-
-[dev-packages]
+pytest = "*"
+pytest-cov = "*"
+pytest-mock = "*"
 
 [requires]
 python_version = "3.9"

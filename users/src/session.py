@@ -1,6 +1,5 @@
 from sqlalchemy import create_engine
 import os
-from .models import Base
 from sqlalchemy.orm import sessionmaker
 
 def database_url():
@@ -13,5 +12,4 @@ def database_url():
 
 
 engine = create_engine(database_url())
-Base.metadata.create_all(engine)
 Session = sessionmaker(bind=engine)

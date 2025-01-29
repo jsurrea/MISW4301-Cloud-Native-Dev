@@ -1,5 +1,9 @@
 from flask import Blueprint, request, jsonify
-from ..commands import CreateUser, ResetDatabase, UpdateUser, GenToken, UserInfo
+from ..commands.create_user import CreateUser
+from ..commands.reset_database import ResetDatabase
+from ..commands.update_user import UpdateUser
+from ..commands.gen_token import GenToken
+from ..commands.user_info import UserInfo
 
 users_blueprint = Blueprint('users', __name__)
 
