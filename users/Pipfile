@@ -9,7 +9,6 @@ flask = "*"
 marshmallow = "*"
 sqlalchemy = "*"
 pytz = "*"
-psycopg2 = "*"
 marshmallow-enum = "*"
 cffi = "*"
 pycryptodome = "*"
@@ -17,6 +16,9 @@ bcrypt = "==4.1.1"
 pytest = "*"
 pytest-cov = "*"
 pytest-mock = "*"
+psycopg2-binary = "*"
 
 [requires]
 python_version = "3.9"
+
+[dev-packages]
