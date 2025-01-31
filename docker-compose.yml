@@ -24,6 +24,19 @@ services:
     volumes:
       - posts_data:/var/lib/postgresql/data
     restart: always
+  
+  offer-db:
+    image: postgres:latest
+    container_name: offer-db
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: password
+      POSTGRES_DB: offers
+    networks:
+      - offer_net
+    volumes:
+      - offers_data:/var/lib/postgresql/data
+    restart: always
 
   users:
     build: ./users
@@ -63,6 +76,26 @@ services:
     ports:
       - "3001:3001"
 
+  posts:
+    build: ./offers
+    container_name: offers
+    environment:
+      DB_USER: postgres
+      DB_PASSWORD: password
+      DB_HOST: offer-db
+      DB_PORT: 5432
+      DB_NAME: offers
+      USERS_PATH: http://users:3000
+    depends_on:
+      - offer-db
+      - users
+    networks:
+      - app_net
+      - offer_net
+    restart: always
+    ports:
+      - "3003:3003"
+
 networks:
   app_net:
     driver: bridge
@@ -70,7 +103,10 @@ networks:
     driver: bridge
   post_net:
     driver: bridge
+  offer_net:
+    driver: bridge
 
 volumes:
   users_data:
   posts_data:
+  offers_data:

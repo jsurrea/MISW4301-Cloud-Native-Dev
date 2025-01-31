@@ -39,4 +39,5 @@ class OfferJsonSchema(Schema):
     size = EnumField(SizeEnum, by_value=True)
     fragile = fields.Bool()
     offer = fields.Int()
+    createdAt = fields.DateTime()
  
