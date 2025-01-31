@@ -1,0 +1,26 @@
+[[source]]
+url = "https://pypi.org/simple"
+verify_ssl = true
+name = "pypi"
+
+[packages]
+wheel = "*"
+flask = "*"
+marshmallow = "*"
+python-abc = "*"
+python-dotenv = "*"
+pytest = "*"
+pytest-cov = "*"
+pytest-mock = "*"
+pytest-env = "*"
+types-pytz = "*"
+requests = "*"
+types-requests = "*"
+sqlalchemy = "*"
+psycopg2-binary = "*"
+pytz = "*"
+
+[requires]
+python_version = "3.13"
+
+[dev-packages]

@@ -1,0 +1,76 @@
+services:
+  user-db:
+    image: postgres:latest
+    container_name: user-db
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: password
+      POSTGRES_DB: users
+    networks:
+      - user_net
+    volumes:
+      - users_data:/var/lib/postgresql/data
+    restart: always
+
+  post-db:
+    image: postgres:latest
+    container_name: post-db
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: password
+      POSTGRES_DB: posts
+    networks:
+      - post_net
+    volumes:
+      - posts_data:/var/lib/postgresql/data
+    restart: always
+
+  users:
+    build: ./users
+    container_name: users
+    environment:
+      DB_USER: postgres
+      DB_PASSWORD: password
+      DB_HOST: user-db
+      DB_PORT: 5432
+      DB_NAME: users
+    depends_on:
+      - user-db
+    networks:
+      - app_net
+      - user_net
+    restart: always
+    ports:
+      - "3000:3000"
+
+  posts:
+    build: ./posts
+    container_name: posts
+    environment:
+      DB_USER: postgres
+      DB_PASSWORD: password
+      DB_HOST: post-db
+      DB_PORT: 5432
+      DB_NAME: posts
+      USERS_PATH: http://users:3000
+    depends_on:
+      - post-db
+      - users
+    networks:
+      - app_net
+      - post_net
+    restart: always
+    ports:
+      - "3001:3001"
+
+networks:
+  app_net:
+    driver: bridge
+  user_net:
+    driver: bridge
+  post_net:
+    driver: bridge
+
+volumes:
+  users_data:
+  posts_data:
