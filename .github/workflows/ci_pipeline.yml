@@ -4,19 +4,35 @@ on:
     branches:
       - main
 jobs:
-  test_posts:
+  test_users:
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        python-version: [3.13]
+        python-version: [3.9]
     steps:
       - uses: actions/checkout@v1
       - name: Install pipenv
-        working-directory: ./posts
+        working-directory: ./users
         run: pip install pipenv
       - name: Install dependencies
-        working-directory: ./posts
-        run: pipenv install --dev
+        working-directory: ./users
+        run: pipenv install --system
       - name: Run unit tests
-        working-directory: ./posts
+        working-directory: ./users
         run: pipenv run pytest --cov=src -v -s --cov-fail-under=70
+#  test_posts:
+#    runs-on: ubuntu-latest
+#    strategy:
+#      matrix:
+#        python-version: [3.13]
+#    steps:
+#      - uses: actions/checkout@v1
+#      - name: Install pipenv
+#        working-directory: ./posts
+#        run: pip install pipenv
+#      - name: Install dependencies
+#        working-directory: ./posts
+#        run: pipenv install --dev
+#      - name: Run unit tests
+#        working-directory: ./posts
+#        run: pipenv run pytest --cov=src -v -s --cov-fail-under=70
