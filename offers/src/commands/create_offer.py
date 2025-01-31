@@ -1,6 +1,5 @@
 from sqlalchemy.exc import IntegrityError
 from offers.src.models.offer import SizeEnum
-from users.src.models.user import User, UserJsonSchema
 from .base_command import BaseCommand
 from ..errors import BadRequest, PreconditionFailed
 from ..session import Session

@@ -1,4 +1,4 @@
-from .model import Model, Base
+from .model import Model
 from sqlalchemy import Column, String, Integer, Boolean, Enum
 from marshmallow import Schema, fields
 import enum
