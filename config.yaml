@@ -1,0 +1,32 @@
+team:
+   name: Clouddevs
+   members:
+      - user: d.escalante
+        percentage: 25
+      - user: n.rincon4
+        percentage: 25
+      - user: d.villarg
+        percentage: 25
+      - user: js.urrea
+        percentage: 25
+board: https://github.com/orgs/MISW-4301-Desarrollo-Apps-en-la-Nube/projects/195
+user-management:
+  folder: users
+  port: 3000
+  authors:
+    - d.escalante
+post-management:
+  folder: posts
+  port: 3001
+  authors:
+    - js.urrea
+offer-management:
+  folder: offers
+  port: 3003
+  authors:
+    - d.villarg
+route-management:
+  folder: routes
+  port: 3002
+  authors:
+    - n.rincon4
