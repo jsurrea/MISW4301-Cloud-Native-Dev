@@ -1,4 +1,4 @@
-from offers.src.errors.errors import BadRequest, NotFound
+from ..errors import BadRequest, NotFound
 from .base_command import BaseCommand
 from ..session import Session
 from ..models import Offer

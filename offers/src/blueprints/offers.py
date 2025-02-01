@@ -1,8 +1,8 @@
 from flask import Blueprint, request, jsonify
-from offers.src.commands.create_offer import CreateOffer
-from offers.src.commands.delete_offer import DeleteOffer
-from offers.src.commands.get_offer import GetOffer
-from offers.src.commands.get_offers import GetOffers
+from ..commands.create_offer import CreateOffer
+from ..commands.delete_offer import DeleteOffer
+from ..commands.get_offer import GetOffer
+from ..commands.get_offers import GetOffers
 from ..commands.reset_database import ResetDatabase
 from ..auth import get_user_id_from_token
 

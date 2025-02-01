@@ -17,6 +17,7 @@ pytest = "*"
 pytest-cov = "*"
 pytest-mock = "*"
 psycopg2-binary = "*"
+requests = "*"
 
 [requires]
 python_version = "3.9"

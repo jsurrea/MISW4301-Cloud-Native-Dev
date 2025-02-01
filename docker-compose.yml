@@ -76,7 +76,7 @@ services:
     ports:
       - "3001:3001"
 
-  posts:
+  offers:
     build: ./offers
     container_name: offers
     environment:
