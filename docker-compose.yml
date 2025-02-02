@@ -1,4 +1,31 @@
 services:
+
+  users:
+    build: ./users
+    container_name: users
+    environment:
+      DB_USER: postgres
+      DB_PASSWORD: password
+      DB_HOST: user-db
+      DB_PORT: 5432
+      DB_NAME: users
+      USERS_PATH: http://localhost:3000
+    depends_on:
+      user-db:
+        condition: service_healthy
+    networks:
+      - app_net
+      - user_net
+    restart: always
+    ports:
+      - "3000:3000"
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:3000/users/ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+
   user-db:
     image: postgres:latest
     container_name: user-db
@@ -11,6 +38,34 @@ services:
     volumes:
       - users_data:/var/lib/postgresql/data
     restart: always
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d users"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+
+  posts:
+    build: ./posts
+    container_name: posts
+    environment:
+      DB_USER: postgres
+      DB_PASSWORD: password
+      DB_HOST: post-db
+      DB_PORT: 5432
+      DB_NAME: posts
+      USERS_PATH: http://users:3000
+    depends_on:
+      post-db:
+        condition: service_healthy
+      users:
+        condition: service_healthy
+    networks:
+      - app_net
+      - post_net
+    restart: always
+    ports:
+      - "3001:3001"
 
   post-db:
     image: postgres:latest
@@ -24,77 +79,12 @@ services:
     volumes:
       - posts_data:/var/lib/postgresql/data
     restart: always
-  
-  offer-db:
-    image: postgres:latest
-    container_name: offer-db
-    environment:
-      POSTGRES_USER: postgres
-      POSTGRES_PASSWORD: password
-      POSTGRES_DB: offers
-    networks:
-      - offer_net
-    volumes:
-      - offers_data:/var/lib/postgresql/data
-    restart: always
-
-  users:
-    build: ./users
-    container_name: users
-    environment:
-      DB_USER: postgres
-      DB_PASSWORD: password
-      DB_HOST: user-db
-      DB_PORT: 5432
-      DB_NAME: users
-    depends_on:
-      - user-db
-    networks:
-      - app_net
-      - user_net
-    restart: always
-    ports:
-      - "3000:3000"
-
-  posts:
-    build: ./posts
-    container_name: posts
-    environment:
-      DB_USER: postgres
-      DB_PASSWORD: password
-      DB_HOST: post-db
-      DB_PORT: 5432
-      DB_NAME: posts
-      USERS_PATH: http://users:3000
-    depends_on:
-      - post-db
-      - users
-    networks:
-      - app_net
-      - post_net
-    restart: always
-    ports:
-      - "3001:3001"
-
-  offers:
-    build: ./offers
-    container_name: offers
-    environment:
-      DB_USER: postgres
-      DB_PASSWORD: password
-      DB_HOST: offer-db
-      DB_PORT: 5432
-      DB_NAME: offers
-      USERS_PATH: http://users:3000
-    depends_on:
-      - offer-db
-      - users
-    networks:
-      - app_net
-      - offer_net
-    restart: always
-    ports:
-      - "3003:3003"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d posts"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
 
 networks:
   app_net:
@@ -105,8 +95,11 @@ networks:
     driver: bridge
   offer_net:
     driver: bridge
+  route_net:
+    driver: bridge
 
 volumes:
   users_data:
   posts_data:
   offers_data:
+  routes_data:
