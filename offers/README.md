@@ -8,7 +8,7 @@ Este proyecto es un microservicio de gestión de ofertas. La aplicación permite
 2. [Ejecución](#ejecución)
 3. [Uso](#uso)
 4. [Pruebas](#pruebas)
-5. [Otras caracteristicas](#Otras Características (opcional))
+5. [Otras características](#otras-características)
 6. [Autor](#autor)
 
 ## Estructura
