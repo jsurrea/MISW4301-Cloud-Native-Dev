@@ -25,7 +25,7 @@ class GetOffers(BaseCommand):
                 "id": str(offer.id),
                 "postId": offer.postId,
                 "description": offer.description,
-                "size": offer.size,
+                "size": offer.size.value,
                 "fragile": offer.fragile,
                 "offer": offer.offer,
                 "createdAt": offer.createdAt.isoformat(),

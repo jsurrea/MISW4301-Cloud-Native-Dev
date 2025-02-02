@@ -13,7 +13,7 @@ class GetOffer(BaseCommand):
             raise BadRequest()
         
         try:
-            uuid.UUID(self.post_id)
+            uuid.UUID(self.offer_id)
         except ValueError:
             raise BadRequest()
         
@@ -28,7 +28,7 @@ class GetOffer(BaseCommand):
             "id": str(offer.id),
             "postId": offer.postId,
             "description": offer.description,
-            "size": offer.size,
+            "size": offer.size.value,
             "fragile": offer.fragile,
             "offer": offer.offer,
             "createdAt": offer.createdAt.isoformat(),

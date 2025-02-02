@@ -1,4 +1,4 @@
-from .model import Model
+from .model import Model, Base
 from sqlalchemy import Column, String, Integer, Boolean, Enum
 from marshmallow import Schema, fields
 import enum
@@ -11,7 +11,7 @@ class SizeEnum(enum.Enum):
     SMALL = 'SMALL'
 
 
-class Offer(Model):
+class Offer(Model, Base):
     __tablename__ = 'offers'
     postId = Column(String)
     userId = Column(String)

@@ -16,10 +16,10 @@ class CreateOffer(BaseCommand):
         self.offer = offer
 
     def execute(self):
-        if not self.userId or not self.postId or not self.description or not self.size or not self.fragile or not self.offer:
+        if self.userId is None or self.postId is None or self.description is None or self.size is None or self.fragile is None or self.offer is None:          
             raise BadRequest()
         
-        if not isinstance(self.postId, str) or re.search(r'\s', self.postId) or re.search(r'\W', self.postId):
+        if not isinstance(self.postId, str) or re.search(r'\s', self.postId):
             raise BadRequest()
         
         if not isinstance(self.description, str):
@@ -34,8 +34,9 @@ class CreateOffer(BaseCommand):
         if not isinstance(self.offer, int):
             raise BadRequest()
         
-        if len(self.description) > 140 or self.size not in SizeEnum.__members__.values() or self.offer < 0:
+        if len(self.description) > 140 or self.size not in SizeEnum or self.offer < 0:
             raise PreconditionFailed()
+
 
         session = Session()
         offer = Offer(
