@@ -1,83 +1,103 @@
-from .base_command import BaseCommand
+from sqlalchemy.exc import IntegrityError
+from datetime import datetime, timezone
 from ..models import Route
 from ..session import Session
-from sqlalchemy.exc import IntegrityError
 from ..errors import BadRequest, PreconditionFailed, Unauthorized, Forbidden
-from datetime import datetime
-import requests
+from .base_command import BaseCommand
+import requests, re
+
+# Expresión regular para las fechas en formato yyyy-mm-ddTHH:MM:SS
+regex_iso_fechas = r"^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$"
 
 class CreateRoute(BaseCommand):
-    def __init__(self, flightId, sourceAirportCode, sourceCountry, destinationAirportCode, destinationCountry, bagCost, plannedStartDate, plannedEndDate, token):
+    def __init__(self, flightId, sourceAirportCode, sourceCountry, destinyAirportCode, destinyCountry, bagCost, plannedStartDate, plannedEndDate, token):
         self.flightId = flightId
         self.sourceAirportCode = sourceAirportCode
         self.sourceCountry = sourceCountry
-        self.destinationAirportCode = destinationAirportCode
-        self.destinationCountry = destinationCountry
+        self.destinyAirportCode = destinyAirportCode
+        self.destinyCountry = destinyCountry
         self.bagCost = bagCost
         self.plannedStartDate = plannedStartDate
         self.plannedEndDate = plannedEndDate
-        self.token = token
+        self.token = token[7:] if token!=None and token[0:6]=="Bearer" and len(token)>7 else None
 
     def validate_token(self):
-        # En el caso que el token no esté presente en la solicitud.
+        # Validar que el token esté presente (Error 403)
         if not self.token:
-            raise BadRequest("Token no presente en la solicitud")
-        
+            forbidden = Forbidden()
+            forbidden.description = "Token no presente en la solicitud"
+            raise forbidden
+
+        # Realizar una solicitud HTTP para validar el token
         response = requests.get("http://localhost:3000/users/me", headers={"Authorization": f"Bearer {self.token}"})
 
+        # Manejar errores de autenticación (Error 401)
         if response.status_code == 401:
-            raise Unauthorized("Token inválido")
-        elif response.status_code == 403:
-            raise Forbidden("Acceso prohibido")
-        elif response.status_code != 200:
-            raise Unauthorized("Error al validar el token")
-
+            unauthorized = Unauthorized()
+            unauthorized.description = "Token inválido o vencido"
+            raise unauthorized
 
     def execute(self):
-        # Verificar el token en el header
+        # Validar el token de autenticación
         self.validate_token()
 
-        # En el caso que alguno de los campos no esté presente en la solicitud.
-        if not self.flightId or not self.sourceAirportCode or not self.sourceCountry or not self.destinationAirportCode or not self.destinationCountry or not self.bagCost or not self.plannedStartDate or not self.plannedEndDate:
-            raise BadRequest("Hacen falta campos en la petición")
+        fields = [self.flightId, self.sourceAirportCode, self.sourceCountry, self.destinyAirportCode, self.destinyCountry, self.bagCost, self.plannedStartDate, self.plannedEndDate]
+        # Validar que todos los campos obligatorios estén presentes (Error 400)
+        if None in fields:
+            bad_request = BadRequest()
+            bad_request.description = "Faltan campos obligatorios en la solicitud"
+            raise bad_request
 
-        # En el caso que el flightId ya existe.
-        if Session.query(Route).filter(Route.flightId == self.flightId).first():
-            raise PreconditionFailed("El flightId ya existe")
+        # Verificar que las fechas tengan el formato correcto
+        if not re.match(regex_iso_fechas, self.plannedStartDate) or not re.match(regex_iso_fechas, self.plannedEndDate):
+            precondition_failed_dates = PreconditionFailed()
+            precondition_failed_dates.description = "Formato de fecha inválido"
+            raise precondition_failed_dates
 
-        # Convertir las fechas a formato ISO yyyy-mm-ddThh:mm:ss
-        plannedStartDate = datetime.strptime(self.plannedStartDate, '%Y-%m-%dT%H:%M:%S') if isinstance(self.plannedStartDate, str) else self.plannedStartDate
-        plannedEndDate = datetime.strptime(self.plannedEndDate, '%Y-%m-%dT%H:%M:%S') if isinstance(self.plannedEndDate, str) else self.plannedEndDate
-        # Llevar a GMT 0
-        self.plannedStartDate = plannedStartDate.replace(tzinfo=None) - plannedStartDate.utcoffset()
-        self.plannedEndDate = plannedEndDate.replace(tzinfo=None) - plannedEndDate.utcoffset()
+        start = None
+        end = None
+        # Convertir plannedStartDate y plannedEndDate a objetos datetime
+        start = datetime.fromisoformat(self.plannedStartDate)
+        end = datetime.fromisoformat(self.plannedEndDate)
 
-        # En el caso que la fecha de inicio y fin del trayecto no sean válidas; fechas en el pasado o no consecutivas
-        if self.plannedStartDate > self.plannedEndDate or self.plannedStartDate < datetime.utcnow() or self.plannedEndDate < datetime.utcnow():
-            raise PreconditionFailed("Las fechas del trayecto no son válidas")
+        # Obtener la fecha y hora actual en GMT0
+        current_time = datetime.now(timezone.utc)
 
-        # Se crea exitosamente
+        # Validar las fechas
+        if start >= end or start < current_time:
+            precondition_failed_dates = PreconditionFailed()
+            precondition_failed_dates.description = "Las fechas del trayecto no son válidas"
+            raise precondition_failed_dates
+
+        # Crear el trayecto en la base de datos
         route = Route(
             flightId=self.flightId,
             sourceAirportCode=self.sourceAirportCode,
             sourceCountry=self.sourceCountry,
-            destinationAirportCode=self.destinationAirportCode,
-            destinationCountry=self.destinationCountry,
+            destinyAirportCode=self.destinyAirportCode,
+            destinyCountry=self.destinyCountry,
             bagCost=self.bagCost,
-            plannedStartDate=self.plannedStartDate.strftime('%Y-%m-%dT%H:%M:%S'),
-            plannedEndDate=self.plannedEndDate.strftime('%Y-%m-%dT%H:%M:%S')
+            plannedStartDate=start,
+            plannedEndDate=end
         )
-
+        
         session = Session()
 
         try:
             session.add(route)
             session.commit()
-        except IntegrityError as e:
+            session.refresh(route)
+        except IntegrityError:
             session.rollback()
+            precondition_failed_id = PreconditionFailed()
+            precondition_failed_id.description = "El flightId ya existe en la base de datos"
+            raise precondition_failed_id
+        finally:
             session.close()
-            raise PreconditionFailed("No se pudo crear la ruta debido a un error de integridad en la base de datos.")
-
-        session.close()
-
-        return {"id": route.id, "createdAt": route.createdAt}
+        
+        # Devolver los datos del trayecto creado
+        return {
+            "id": str(route.id),
+            "createdAt": str(route.createdAt.isoformat(timespec='seconds'))
+        }
+        

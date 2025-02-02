@@ -2,14 +2,14 @@ from .base_command import BaseCommand
 from ..session import Session
 from ..models import Route
 
-class ResetRoutes(BaseCommand):
+class ResetDatabase(BaseCommand):
     def __init__(self):
         pass
 
     def execute(self):
         session = Session()
         try:
-            session.query(Route).delete()  # Eliminar todas las rutas
+            session.query(Route).delete()  # Eliminar todos los trayectos
             session.commit()
         except Exception as e:
             session.rollback()  # Deshacer cambios en caso de error

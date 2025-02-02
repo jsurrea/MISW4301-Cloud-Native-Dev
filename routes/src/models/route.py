@@ -4,7 +4,7 @@ from marshmallow import Schema, fields
 from marshmallow_enum import EnumField
 import enum
 
-class Route(Model):
+class Route(Model, Base):
     __tablename__ = 'routes'
     flightId = Column(String, unique=True)
     sourceAirportCode = Column(String)

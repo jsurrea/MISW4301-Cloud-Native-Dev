@@ -1,24 +1,23 @@
 class ApiError(Exception):
     code = 422
-    description = "Default message"
+    description = "Mensaje por defecto"
 
 class BadRequest(ApiError):
     code = 400
-    description = "Bad request"
+    description = "Bad Request"
 
-class Unauthorized(ApiError):
-    code = 401
-    description = "Unauthorized"
+class PreconditionFailed(ApiError):
+    code = 412
+    description = "Precondition Failed"
+
+class NotFound(ApiError):
+    code = 404
+    description = "Not Found"
 
 class Forbidden(ApiError):
     code = 403
     description = "Forbidden"
 
-class NotFound(ApiError):
-    code = 404
-    description = "Not found"
-
-class PreconditionFailed(ApiError):
-    code = 412
-    description = "Precondition failed"
-
+class Unauthorized(ApiError):
+    code = 401
+    description = "Unauthorized"
