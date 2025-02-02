@@ -20,6 +20,22 @@ jobs:
       - name: Run unit tests
         working-directory: ./users
         run: pytest --cov=src -v -s --cov-fail-under=70
+  test_offers:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: [3.9]
+    steps:
+      - uses: actions/checkout@v1
+      - name: Install pipenv
+        working-directory: ./offers
+        run: pip install pipenv
+      - name: Install dependencies
+        working-directory: ./offers
+        run: pipenv install --system
+      - name: Run unit tests
+        working-directory: ./offers
+        run: pytest --cov=src -v -s --cov-fail-under=70
 #  test_posts:
 #    runs-on: ubuntu-latest
 #    strategy:
