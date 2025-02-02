@@ -11,7 +11,7 @@ class SizeEnum(enum.Enum):
     SMALL = 'SMALL'
 
 
-class Offer(Model):
+class Offer(Model, Base):
     __tablename__ = 'offers'
     postId = Column(String)
     userId = Column(String)
@@ -39,4 +39,5 @@ class OfferJsonSchema(Schema):
     size = EnumField(SizeEnum, by_value=True)
     fragile = fields.Bool()
     offer = fields.Int()
+    createdAt = fields.DateTime()
  

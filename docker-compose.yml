@@ -86,6 +86,48 @@ services:
       retries: 3
       start_period: 10s
 
+  offers:
+    build: ./offers
+    container_name: offers
+    environment:
+      DB_USER: postgres
+      DB_PASSWORD: password
+      DB_HOST: offer-db
+      DB_PORT: 5432
+      DB_NAME: offers
+      USERS_PATH: http://users:3000
+    depends_on:
+      offer-db:
+        condition: service_healthy
+      users:
+        condition: service_healthy
+    networks:
+      - app_net
+      - offer_net
+    restart: always
+    ports:
+      - "3003:3003"
+  
+  offer-db:
+    image: postgres:latest
+    container_name: offer-db
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: password
+      POSTGRES_DB: offers
+    networks:
+      - offer_net
+    volumes:
+      - offers_data:/var/lib/postgresql/data
+    restart: always
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d offers"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+
+
 networks:
   app_net:
     driver: bridge

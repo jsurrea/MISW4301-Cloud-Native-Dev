@@ -1,0 +1,20 @@
+{
+    "_meta": {
+        "hash": {
+            "sha256": "af2e1305146ca3a260e35247a9570e85030414a97716e62b1088fc3e013c8340"
+        },
+        "pipfile-spec": 6,
+        "requires": {
+            "python_version": "3.9"
+        },
+        "sources": [
+            {
+                "name": "pip_conf_index_global",
+                "url": "https://daniel.villar:CFeder1co2e@registry.developer.caseware.com/repository/pypi-group-ALL/simple",
+                "verify_ssl": true
+            }
+        ]
+    },
+    "default": {},
+    "develop": {}
+}
