@@ -8,6 +8,7 @@ COPY . .
 #Installing dependencies
 RUN pip install pipenv
 RUN pipenv install --system
+RUN apk --no-cache add curl
 
 #Setting the environment variables
 ENV DB_USER=postgres_docker
