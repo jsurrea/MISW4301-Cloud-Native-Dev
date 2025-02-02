@@ -34,7 +34,7 @@ class CreateOffer(BaseCommand):
         if not isinstance(self.offer, int):
             raise BadRequest()
         
-        if len(self.description) > 140 or self.size not in SizeEnum or self.offer < 0:
+        if len(self.description) > 140 or self.size not in [size.value for size in SizeEnum] or self.offer < 0:
             raise PreconditionFailed()
 
 
