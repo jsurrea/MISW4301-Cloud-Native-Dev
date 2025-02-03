@@ -36,7 +36,7 @@ jobs:
         run: pipenv install --system
       - name: Run unit tests
         working-directory: ./posts
-        run: pytest --cov=src -v -s --cov-fail-under=70
+        run: python -m pytest --cov=src -v -s --cov-fail-under=70
 
   test_offers:
     runs-on: ubuntu-latest
