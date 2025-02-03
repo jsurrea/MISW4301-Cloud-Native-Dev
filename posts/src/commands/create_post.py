@@ -1,6 +1,6 @@
 from .base_command import BaseCommand
 from ..errors import BadRequest, PreconditionFailed
-from ..session import Session
+from ..session import get_session
 from ..models import Post
 from sqlalchemy.exc import IntegrityError
 from datetime import datetime, timezone
@@ -28,7 +28,7 @@ class CreatePost(BaseCommand):
         if expire_at_datetime <= datetime.now(timezone.utc):
             raise PreconditionFailed("La fecha expiración no es válida")
 
-        session = Session()
+        session = get_session()
         post = Post(
             routeId=self.routeId,
             userId=self.userId,

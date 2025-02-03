@@ -1,5 +1,4 @@
 services:
-
   users:
     build: ./users
     container_name: users
@@ -107,7 +106,7 @@ services:
     restart: always
     ports:
       - "3003:3003"
-  
+
   offer-db:
     image: postgres:latest
     container_name: offer-db
@@ -126,7 +125,6 @@ services:
       timeout: 5s
       retries: 3
       start_period: 10s
-
 
 networks:
   app_net:

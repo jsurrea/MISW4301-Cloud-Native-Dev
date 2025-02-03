@@ -1,5 +1,5 @@
 from .base_command import BaseCommand
-from ..session import Session
+from ..session import get_session
 from ..models import Post
 from ..errors import BadRequest
 from datetime import datetime, timezone
@@ -12,7 +12,7 @@ class GetPosts(BaseCommand):
         self.owner = owner
 
     def execute(self):
-        session = Session()
+        session = get_session()
         query = session.query(Post)
 
         if self.expire is not None:

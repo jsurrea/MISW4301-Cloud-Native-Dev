@@ -1,5 +1,5 @@
 from .base_command import BaseCommand
-from ..session import Session
+from ..session import get_session
 from ..models import Post
 
 
@@ -8,7 +8,7 @@ class ResetDatabase(BaseCommand):
         pass
 
     def execute(self):
-        session = Session()
+        session = get_session()
         session.query(Post).delete()
         session.commit()
         session.close()

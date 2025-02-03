@@ -1,24 +1,13 @@
-import os
-from dotenv import load_dotenv, find_dotenv
 from flask import Flask, jsonify
-
-os.environ["ENV"] = "development"
-env_file = find_dotenv("./.env.development")
-load_dotenv(env_file)
-
-from .errors import ApiError  # noqa: E402
-from .blueprints import posts_blueprint  # noqa: E402
-from .models import Base  # noqa: E402
-from .session import engine  # noqa: E402
-
-
-os.environ["ENV"] = "development"
-env_file = find_dotenv("./.env.development")
-load_dotenv(env_file)
+from .errors import ApiError
+from .blueprints import get_posts_blueprint
+from .models import Base
+from .session import get_engine
 
 app = Flask(__name__)
+engine = get_engine()
 Base.metadata.create_all(engine)
-app.register_blueprint(posts_blueprint)
+app.register_blueprint(get_posts_blueprint())
 
 
 @app.errorhandler(ApiError)

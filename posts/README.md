@@ -8,7 +8,7 @@ Este proyecto es un microservicio de gestión de publicaciones. La aplicación p
 2. [Ejecución](#ejecución)
 3. [Uso](#uso)
 4. [Pruebas](#pruebas)
-5. [Otras caracteristicas](#Otras Características (opcional))
+5. [Otras caracteristicas](#otras-características)
 6. [Autor](#autor)
 
 ## Estructura

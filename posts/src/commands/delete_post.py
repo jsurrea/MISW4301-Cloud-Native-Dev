@@ -1,5 +1,5 @@
 from .base_command import BaseCommand
-from ..session import Session
+from ..session import get_session
 from ..models import Post
 from ..errors import NotFound, BadRequest
 import uuid
@@ -18,7 +18,7 @@ class DeletePost(BaseCommand):
         except ValueError:
             raise BadRequest()
 
-        session = Session()
+        session = get_session()
         post = session.query(Post).filter_by(id=self.post_id).first()
 
         if not post:
