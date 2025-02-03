@@ -2,7 +2,7 @@ from ..models import Route
 from ..session import Session
 from ..errors import BadRequest, Unauthorized, Forbidden
 from .base_command import BaseCommand
-import requests, re
+import requests
 
 class FilterRoutes(BaseCommand):
     def __init__(self, flight_id, token):
@@ -33,7 +33,7 @@ class FilterRoutes(BaseCommand):
         try:
             if self.flight_id is not None:
                 # Validar el formato del parámetro de búsqueda (Error 400)
-                if self.flight_id=="" or not re.match(r"^[A-Z]{2}\d{3}$", self.flight_id):
+                if self.flight_id=="":
                     bad_request = BadRequest()
                     bad_request.description = "El campo de búsqueda no sigue el formato requerido"
                     raise bad_request

@@ -7,7 +7,7 @@ from .base_command import BaseCommand
 import requests, re
 
 # Expresión regular para las fechas en formato yyyy-mm-ddTHH:MM:SS
-regex_iso_fechas = r"^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$"
+regex_iso_fechas = r"^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?Z$"
 
 class CreateRoute(BaseCommand):
     def __init__(self, flightId, sourceAirportCode, sourceCountry, destinyAirportCode, destinyCountry, bagCost, plannedStartDate, plannedEndDate, token):

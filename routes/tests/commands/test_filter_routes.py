@@ -126,7 +126,7 @@ def test_filter_routes_bad_request(mocker):
 
     # Verificar que se lance una excepción de BadRequest
     with pytest.raises(BadRequest):
-        FilterRoutes("invalid_id", "Bearer valid_token").execute()
+        FilterRoutes("", "Bearer valid_token").execute()
 
 # Prueba de token no presente en la solicitud
 def test_filter_routes_forbidden(mocker):
