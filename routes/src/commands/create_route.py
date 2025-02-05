@@ -4,10 +4,12 @@ from ..models import Route
 from ..session import Session
 from ..errors import BadRequest, PreconditionFailed, Unauthorized, Forbidden
 from .base_command import BaseCommand
-import requests, re
+import requests, re, os
 
 # Expresión regular para las fechas en formato yyyy-mm-ddTHH:MM:SS
 regex_iso_fechas = r"^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?Z$"
+# Extraer la variable de entorno del path de usuarios
+users_path = os.environ["USERS_PATH"]
 
 class CreateRoute(BaseCommand):
     def __init__(self, flightId, sourceAirportCode, sourceCountry, destinyAirportCode, destinyCountry, bagCost, plannedStartDate, plannedEndDate, token):
@@ -29,7 +31,7 @@ class CreateRoute(BaseCommand):
             raise forbidden
 
         # Realizar una solicitud HTTP para validar el token
-        response = requests.get("http://localhost:3000/users/me", headers={"Authorization": f"Bearer {self.token}"})
+        response = requests.get(f"{users_path}/users/me", headers={"Authorization": f"Bearer {self.token}"})
 
         # Manejar errores de autenticación (Error 401)
         if response.status_code == 401:
@@ -57,11 +59,13 @@ class CreateRoute(BaseCommand):
         start = None
         end = None
         # Convertir plannedStartDate y plannedEndDate a objetos datetime
-        start = datetime.fromisoformat(self.plannedStartDate)
-        end = datetime.fromisoformat(self.plannedEndDate)
+        if self.plannedStartDate is not None:
+            start = datetime.fromisoformat(self.plannedStartDate.rstrip("Z")).date()
+        if self.plannedEndDate is not None:
+            end = datetime.fromisoformat(self.plannedEndDate.rstrip("Z")).date()
 
         # Obtener la fecha y hora actual en GMT0
-        current_time = datetime.now(timezone.utc)
+        current_time = datetime.now(timezone.utc).date()
 
         # Validar las fechas
         if start >= end or start < current_time:

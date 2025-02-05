@@ -2,7 +2,10 @@ from ..models import Route
 from ..session import Session
 from ..errors import BadRequest, Unauthorized, Forbidden
 from .base_command import BaseCommand
-import requests
+import requests, os
+
+# Extraer la variable de entorno del path de usuarios
+users_path = os.environ["USERS_PATH"]
 
 class FilterRoutes(BaseCommand):
     def __init__(self, flight_id, token):
@@ -17,7 +20,7 @@ class FilterRoutes(BaseCommand):
             raise forbidden
 
         # Realizar una solicitud HTTP para validar el token
-        response = requests.get("http://localhost:3000/users/me", headers={"Authorization": f"Bearer {self.token}"})
+        response = requests.get(f"{users_path}/users/me", headers={"Authorization": f"Bearer {self.token}"})
 
         # Manejar errores de autenticación (Error 401)
         if response.status_code == 401:

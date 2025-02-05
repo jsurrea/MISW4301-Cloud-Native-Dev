@@ -23,7 +23,7 @@ services:
       interval: 10s
       timeout: 5s
       retries: 3
-      start_period: 10s
+      start_period: 20s
 
   user-db:
     image: postgres:latest
@@ -121,6 +121,47 @@ services:
     restart: always
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U postgres -d offers"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+
+  routes:
+    build: ./routes
+    container_name: routes
+    environment:
+      DB_USER: postgres
+      DB_PASSWORD: password
+      DB_HOST: route-db
+      DB_PORT: 5432
+      DB_NAME: routes
+      USERS_PATH: http://users:3000
+    depends_on:
+      route-db:
+        condition: service_healthy
+      users:
+        condition: service_healthy
+    networks:
+      - app_net
+      - route_net
+    restart: always
+    ports:
+      - "3002:3002"
+
+  route-db:
+    image: postgres:latest
+    container_name: route-db
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: password
+      POSTGRES_DB: routes
+    networks:
+      - route_net
+    volumes:
+      - routes_data:/var/lib/postgresql/data
+    restart: always
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d routes"]
       interval: 10s
       timeout: 5s
       retries: 3

@@ -15,24 +15,20 @@ def create_route():
     token = request.headers.get("Authorization", None)
     
     # Extraer los datos del JSON para ejecutar el comando
-    try:
-        route = CreateRoute(
-            flightId=json_data.get("flightId"),
-            sourceAirportCode=json_data.get("sourceAirportCode"),
-            sourceCountry=json_data.get("sourceCountry"),
-            destinyAirportCode=json_data.get("destinyAirportCode"),
-            destinyCountry=json_data.get("destinyCountry"),
-            bagCost=json_data.get("bagCost"),
-            plannedStartDate=json_data.get("plannedStartDate"),
-            plannedEndDate=json_data.get("plannedEndDate"),
-            token=token
-        ).execute()
+    route = CreateRoute(
+        flightId=json_data.get("flightId"),
+        sourceAirportCode=json_data.get("sourceAirportCode"),
+        sourceCountry=json_data.get("sourceCountry"),
+        destinyAirportCode=json_data.get("destinyAirportCode"),
+        destinyCountry=json_data.get("destinyCountry"),
+        bagCost=json_data.get("bagCost"),
+        plannedStartDate=json_data.get("plannedStartDate"),
+        plannedEndDate=json_data.get("plannedEndDate"),
+        token=token
+    ).execute()
 
-        # Retornar la respuesta
-        return jsonify(route), 201
-    
-    except Exception as e:
-        return jsonify({"msg": str(e.description)}), e.code
+    # Retornar la respuesta
+    return jsonify(route), 201
 
 
 @routes_blueprint.route('/routes', methods=['GET'])
@@ -43,12 +39,9 @@ def filter_routes():
     token = request.headers.get("Authorization", None)
 
     # Ejecutar el comando para filtrar los trayectos o encontrar todos
-    try:
-        routes = FilterRoutes(flight_id, token).execute()
-        return jsonify(routes), 200
-    
-    except Exception as e:
-        return jsonify({"msg": str(e.description)}), e.code
+    routes = FilterRoutes(flight_id, token).execute()
+    return jsonify(routes), 200
+
 
 
 @routes_blueprint.route('/routes/<string:id>', methods=['GET'])
@@ -57,12 +50,8 @@ def get_route(id):
     token = request.headers.get("Authorization", None)
 
     # Ejecutar el comando para obtener el trayecto
-    try:
-        route = GetRoute(id, token).execute()
-        return jsonify(route), 200
-    
-    except Exception as e:
-        return jsonify({"msg": str(e.description)}), e.code
+    route = GetRoute(id, token).execute()
+    return jsonify(route), 200
 
 
 @routes_blueprint.route('/routes/<string:id>', methods=['DELETE'])
@@ -71,12 +60,8 @@ def delete_route(id):
     token = request.headers.get("Authorization", None)
 
     # Ejecutar el comando para eliminar el trayecto
-    try:
-        response = DeleteRoute(id, token).execute()
-        return jsonify(response), 200
-    
-    except Exception as e:
-        return jsonify({"msg": str(e.description)}), e.code
+    response = DeleteRoute(id, token).execute()
+    return jsonify(response), 200
 
 
 @routes_blueprint.route('/routes/ping', methods=['GET'])

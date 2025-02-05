@@ -29,8 +29,8 @@ def test_create_route_success(mocker):
         "destinyAirportCode": "LHR",
         "destinyCountry": "United Kingdom",
         "bagCost": 50.0,
-        "plannedStartDate": "2025-03-15T10:00:00Z",
-        "plannedEndDate": "2025-03-15T22:00:00Z",
+        "plannedStartDate": "2025-02-07T04:17:05.981Z",
+        "plannedEndDate": "2025-02-15T04:17:05.981Z",
         "token": "Bearer valid_token"
     }
 
@@ -58,8 +58,8 @@ def test_create_route_invalid_token(mocker):
         "destinyAirportCode": "LHR",
         "destinyCountry": "United Kingdom",
         "bagCost": 50.0,
-        "plannedStartDate": "2025-03-15T10:00:00Z",
-        "plannedEndDate": "2025-03-15T22:00:00Z",
+        "plannedStartDate": "2025-02-07T04:17:05.981Z",
+        "plannedEndDate": "2025-02-15T04:17:05.981Z",
         "token": "Bearer invalid_token"
     }
 
@@ -80,8 +80,8 @@ def test_create_route_missing_fields(mocker):
         "destinyAirportCode": "LHR",
         "destinyCountry": "United Kingdom",
         "bagCost": 50.0,
-        "plannedStartDate": "2025-03-15T10:00:00Z",
-        "plannedEndDate": "2025-03-15T22:00:00Z",
+        "plannedStartDate": "2025-02-07T04:17:05.981Z",
+        "plannedEndDate": "2025-02-15T04:17:05.981Z",
         "token": "Bearer valid_token"
     }
 
@@ -103,7 +103,7 @@ def test_create_route_invalid_date_format(mocker):
         "destinyCountry": "United Kingdom",
         "bagCost": 50.0,
         "plannedStartDate": "2025-03-15 10:00:00Z",  # Formato inválido
-        "plannedEndDate": "2025-03-15T22:00:00Z",
+        "plannedEndDate": "2025-02-15T04:17:05.981Z",
         "token": "Bearer valid_token"
     }
 
@@ -124,8 +124,8 @@ def test_create_route_invalid_dates(mocker):
         "destinyAirportCode": "LHR",
         "destinyCountry": "United Kingdom",
         "bagCost": 50.0,
-        "plannedStartDate": "2025-03-15T22:00:00Z",  # start >= end
-        "plannedEndDate": "2025-03-15T10:00:00Z",
+        "plannedStartDate": "2025-02-15T04:17:05.981Z",
+        "plannedEndDate": "2025-02-07T04:17:05.981Z",
         "token": "Bearer valid_token"
     }
 
@@ -150,8 +150,8 @@ def test_create_route_duplicate_flightId(mocker):
         "destinyAirportCode": "LHR",
         "destinyCountry": "United Kingdom",
         "bagCost": 50.0,
-        "plannedStartDate": "2025-03-15T10:00:00Z",
-        "plannedEndDate": "2025-03-15T22:00:00Z",
+        "plannedStartDate": "2025-02-07T04:17:05.981Z",
+        "plannedEndDate": "2025-02-15T04:17:05.981Z",
         "token": "Bearer valid_token"
     }
 
@@ -169,8 +169,8 @@ def test_create_route_no_token(mocker):
         "destinyAirportCode": "LHR",
         "destinyCountry": "United Kingdom",
         "bagCost": 50.0,
-        "plannedStartDate": "2025-03-15T10:00:00Z",
-        "plannedEndDate": "2025-03-15T22:00:00Z",
+        "plannedStartDate": "2025-02-07T04:17:05.981Z",
+        "plannedEndDate": "2025-02-15T04:17:05.981Z",
         "token": None  # Sin token
     }
 

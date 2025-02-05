@@ -29,8 +29,8 @@ def test_filter_routes_success(mocker):
             destinyAirportCode="LHR",
             destinyCountry="United Kingdom",
             bagCost=50.0,
-            plannedStartDate=datetime.fromisoformat("2025-03-15T10:00:00Z"),
-            plannedEndDate=datetime.fromisoformat("2025-03-15T22:00:00Z")
+            plannedStartDate=datetime.fromisoformat("2025-02-07T04:17:05.981Z".rstrip("Z")).date(),
+            plannedEndDate=datetime.fromisoformat("2025-02-15T04:17:05.981Z".rstrip("Z")).date()
         ),
         Route(
             flightId="UA121",
@@ -39,8 +39,8 @@ def test_filter_routes_success(mocker):
             destinyAirportCode="CDG",
             destinyCountry="France",
             bagCost=70.0,
-            plannedStartDate=datetime.fromisoformat("2025-04-20T12:00:00Z"),
-            plannedEndDate=datetime.fromisoformat("2025-04-20T23:00:00Z")
+            plannedStartDate=datetime.fromisoformat("2025-02-07T04:17:05.981Z".rstrip("Z")).date(),
+            plannedEndDate=datetime.fromisoformat("2025-02-15T04:17:05.981Z".rstrip("Z")).date()
         )
     ]
 
@@ -79,8 +79,8 @@ def test_filter_routes_all_success(mocker):
             destinyAirportCode="LHR",
             destinyCountry="United Kingdom",
             bagCost=50.0,
-            plannedStartDate=datetime.fromisoformat("2025-03-15T10:00:00Z"),
-            plannedEndDate=datetime.fromisoformat("2025-03-15T22:00:00Z")
+            plannedStartDate=datetime.fromisoformat("2025-02-07T04:17:05.981Z".rstrip("Z")).date(),
+            plannedEndDate=datetime.fromisoformat("2025-02-15T04:17:05.981Z".rstrip("Z")).date()
         ),
         Route(
             flightId="UA121",
@@ -89,8 +89,8 @@ def test_filter_routes_all_success(mocker):
             destinyAirportCode="CDG",
             destinyCountry="France",
             bagCost=70.0,
-            plannedStartDate=datetime.fromisoformat("2025-04-20T12:00:00Z"),
-            plannedEndDate=datetime.fromisoformat("2025-04-20T23:00:00Z")
+            plannedStartDate=datetime.fromisoformat("2025-02-07T04:17:05.981Z".rstrip("Z")).date(),
+            plannedEndDate=datetime.fromisoformat("2025-02-15T04:17:05.981Z".rstrip("Z")).date()
         )
     ]
 
