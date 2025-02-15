@@ -1,0 +1,18 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: gateway-ingress-clouddevs
+  labels:
+    name: gateway-ingress-clouddevs
+spec:
+  rules:
+    - http:
+        paths:
+          - pathType: Prefix
+            path: /users
+            backend: 
+              service:
+                name: users-service
+                port:
+                  number: 80
+        
