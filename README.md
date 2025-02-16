@@ -45,11 +45,11 @@ El sistema se basa en una arquitectura de microservicios, con cuatro componentes
 │   └── tests
 │
 └── users # Microservicio de usuarios
-│   ├── Dockerfile
-│   ├── Pipfile
-│   ├── README.md
-│   ├── src
-│   └── tests
+    ├── Dockerfile
+    ├── Pipfile
+    ├── README.md
+    ├── src
+    └── tests
 ```
 
 Cada microservicio tiene su propia documentación detallada en su respectivo `README.md`.
