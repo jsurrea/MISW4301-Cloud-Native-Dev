@@ -16,6 +16,7 @@ class TestPostInfo():
         post_id = str(uuid.uuid4())
         route_id = str(uuid.uuid4())
         offer_id = str(uuid.uuid4())
+        offer_id_2 = str(uuid.uuid4())
         flight_id = str(uuid.uuid4())
         utc = timezone('UTC')
         expireAt = datetime.now(utc)
@@ -34,10 +35,25 @@ class TestPostInfo():
             },
             [{
                 "postId": post_id,
+                "description": "paquete 1",
                 "id": offer_id,
+                "offer": 50,
+                "size": "MEDIUM",
+                "fragile": True,
+                "createdAt": createdAt,
+                "user_id": user_id
+            },
+            {
+                "postId": post_id,
+                "description": "paquete 2",
+                "id": offer_id_2,
                 "offer": 100,
-                "size": "MEDIUM"
-            }],
+                "size": "MEDIUM",
+                "fragile": False,
+                "createdAt": createdAt,
+                "user_id": user_id
+            }
+            ],
             {
                 "id": route_id,
                 "bagCost": 1000,
@@ -47,9 +63,11 @@ class TestPostInfo():
                 "sourceAirportCode": "BOG",
                 "sourceCountry": "Colombia",
                 "destinyAirportCode": "YKZ",
-                "destinyCountry": "Canada"
+                "destinyCountry": "Canada",
+                "createdAt": createdAt
             },
-            [{"score": 100 - (0.5*1000)}]
+            [{"offer_id": offer_id, "score": 50 - (0.5*1000)},
+             {"offer_id": offer_id_2, "score": 100 - (0.5*1000)}]
         ]
 
         bearer = "Bearer "
@@ -68,11 +86,26 @@ class TestPostInfo():
         assert answer["data"]["plannedStartDate"] == plannedStartDate
         assert answer["data"]["plannedEndDate"] == plannedEndDate
         assert answer["data"]["createdAt"] == createdAt
-        assert answer["data"]["offers"][0]["id"] == offer_id
-        assert answer["data"]["offers"][0]["id"] == offer_id
-        assert answer["data"]["offers"][0]["offer"] == 100
+
+        assert answer["data"]["offers"][1]["id"] == offer_id
+        assert answer["data"]["offers"][1]["user_id"] == user_id
+        assert answer["data"]["offers"][1]["description"] == "paquete 1"
+        assert answer["data"]["offers"][1]["size"] == "MEDIUM"
+        assert answer["data"]["offers"][1]["fragile"] == True
+        assert answer["data"]["offers"][1]["offer"] == 50
+        assert answer["data"]["offers"][1]["score"] == 50 - (0.5*1000)
+        assert answer["data"]["offers"][1]["createdAt"] == createdAt
+
+        assert answer["data"]["offers"][0]["id"] == offer_id_2
+        assert answer["data"]["offers"][0]["user_id"] == user_id
+        assert answer["data"]["offers"][0]["description"] == "paquete 2"
         assert answer["data"]["offers"][0]["size"] == "MEDIUM"
+        assert answer["data"]["offers"][0]["fragile"] == False
+        assert answer["data"]["offers"][0]["offer"] == 100
         assert answer["data"]["offers"][0]["score"] == 100 - (0.5*1000)
+        assert answer["data"]["offers"][0]["createdAt"] == createdAt
+
+        assert answer["data"]["offers"][0]["score"] > answer["data"]["offers"][1]["score"]
 
     def test_post_info_invalid_bearer(self, mocker):
         post_id = str(uuid.uuid4())

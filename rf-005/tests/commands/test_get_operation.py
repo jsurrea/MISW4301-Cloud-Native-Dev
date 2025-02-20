@@ -91,27 +91,60 @@ class TestGetOperation():
 
         post_id = str(uuid.uuid4())
         offer_id = str(uuid.uuid4())
+        offer_id_2 = str(uuid.uuid4())
+        user_id = str(uuid.uuid4())
+        utc = timezone('UTC')
+        createdAt = datetime.now(utc)
         
         mock = mocker.patch("src.commands.get_operation.requests")
 
         mock.get.return_value.status_code = 200
 
-        mock.get.return_value.json.return_value = [{
+        mock.get.return_value.json.return_value = [
+            {
                 "postId": post_id,
+                "description": "paquete 1",
                 "id": offer_id,
                 "offer": 100,
-                "size": "MEDIUM"
-        }]
+                "size": "MEDIUM",
+                "fragile": True,
+                "createdAt": createdAt,
+                "user_id": user_id
+            },
+            {
+                "postId": post_id,
+                "description": "paquete 2",
+                "id": offer_id_2,
+                "offer": 50,
+                "size": "MEDIUM",
+                "fragile": False,
+                "createdAt": createdAt,
+                "user_id": user_id
+            }
+        ]
 
         bearer = "Bearer "
 
         answer = GetOperation(type_op = "get_offers", post_id = post_id, bearer = bearer).execute()
 
         assert answer[0]["postId"] == post_id
+        assert answer[0]["description"] == "paquete 1"
         assert answer[0]["id"] == offer_id
         assert answer[0]["offer"] == 100
         assert answer[0]["size"] == "MEDIUM"
+        assert answer[0]["fragile"] == True
+        assert answer[0]["createdAt"] == createdAt
+        assert answer[0]["user_id"] == user_id
 
+        assert answer[1]["postId"] == post_id
+        assert answer[1]["description"] == "paquete 2"
+        assert answer[1]["id"] == offer_id_2
+        assert answer[1]["offer"] == 50
+        assert answer[1]["size"] == "MEDIUM"
+        assert answer[1]["fragile"] == False
+        assert answer[1]["createdAt"] == createdAt
+        assert answer[1]["user_id"] == user_id
+        
     def test_get_operation_offers_fail(self, mocker):
 
         post_id = str(uuid.uuid4())
@@ -130,6 +163,7 @@ class TestGetOperation():
         route_id = str(uuid.uuid4())
         flight_id = str(uuid.uuid4())
         utc = timezone('UTC')
+        createdAt = datetime.now(utc)
 
         plannedStartDate = datetime.now(utc)
         plannedEndDate = datetime.now(utc)
@@ -147,7 +181,8 @@ class TestGetOperation():
             "sourceAirportCode": "BOG",
             "sourceCountry": "Colombia",
             "destinyAirportCode": "YKZ",
-            "destinyCountry": "Canada"
+            "destinyCountry": "Canada",
+            "createdAt": createdAt
         }
 
         bearer = "Bearer "
@@ -163,6 +198,7 @@ class TestGetOperation():
         assert answer["sourceCountry"] == "Colombia"
         assert answer["destinyAirportCode"] == "YKZ"
         assert answer["destinyCountry"] == "Canada"
+        assert answer["createdAt"] == createdAt
 
     def test_get_operation_route_fail(self, mocker):
 
@@ -178,15 +214,35 @@ class TestGetOperation():
 
     def test_get_operation_scores(self, mocker):
 
+        user_id = str(uuid.uuid4())
         post_id = str(uuid.uuid4())
         offer_id = str(uuid.uuid4())
+        offer_id_2 = str(uuid.uuid4())
+        utc = timezone('UTC')
+        createdAt = datetime.now(utc)
 
-        offers = [{
-            "postId": post_id,
-            "id": offer_id,
-            "offer": 100,
-            "size": "MEDIUM"
-        }]
+        offers = [
+            {
+                "postId": post_id,
+                "description": "paquete 1",
+                "id": offer_id,
+                "offer": 100,
+                "size": "MEDIUM",
+                "fragile": True,
+                "createdAt": createdAt,
+                "user_id": user_id
+            },
+            {
+                "postId": post_id,
+                "description": "paquete 2",
+                "id": offer_id_2,
+                "offer": 50,
+                "size": "MEDIUM",
+                "fragile": False,
+                "createdAt": createdAt,
+                "user_id": user_id
+            }
+        ]
 
         bagCost = 1000
 
@@ -194,23 +250,48 @@ class TestGetOperation():
 
         mock.post.return_value.status_code = 200
 
-        mock.post.return_value.json.return_value = [{"score": 100 - (0.5*1000)}]
+        mock.post.return_value.json.return_value = [
+            {"offer_id": offer_id, "score": 100 - (0.5*1000)},
+            {"offer_id": offer_id_2, "score": 50 - (0.5*1000)}]
 
         answer = GetOperation(type_op = "get_scores", offers = offers, bagCost = bagCost).execute()
 
         assert answer[0]["score"] == 100 - (0.5*1000)
+        assert answer[0]["offer_id"] == offer_id
+        assert answer[1]["score"] == 50 - (0.5*1000)
+        assert answer[1]["offer_id"] == offer_id_2
 
     def test_get_operation_scores_fail(self, mocker):
 
+        user_id = str(uuid.uuid4())
         post_id = str(uuid.uuid4())
         offer_id = str(uuid.uuid4())
+        offer_id_2 = str(uuid.uuid4())
+        utc = timezone('UTC')
+        createdAt = datetime.now(utc)
 
-        offers = [{
-            "postId": post_id,
-            "id": offer_id,
-            "offer": 100,
-            "size": "MEDIUM"
-        }]
+        offers = [
+            {
+                "postId": post_id,
+                "description": "paquete 1",
+                "id": offer_id,
+                "offer": 100,
+                "size": "MEDIUM",
+                "fragile": True,
+                "createdAt": createdAt,
+                "user_id": user_id
+            },
+            {
+                "postId": post_id,
+                "description": "paquete 2",
+                "id": offer_id_2,
+                "offer": 50,
+                "size": "MEDIUM",
+                "fragile": False,
+                "createdAt": createdAt,
+                "user_id": user_id
+            }
+        ]
 
         bagCost = 1000
 

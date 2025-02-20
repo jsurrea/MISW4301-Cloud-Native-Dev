@@ -29,6 +29,8 @@ class PostInfo(BaseCommand):
         for i in range(len(offers)):
             del offers[i]["postId"]
             offers[i]["score"] = scores[i]["score"]
+        
+        offers.sort(key = lambda offer: offer["score"], reverse = True)
 
         response = { 
             "data" : {
