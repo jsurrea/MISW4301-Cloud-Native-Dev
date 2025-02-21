@@ -1,7 +1,6 @@
 import unittest
 from flask import Flask
-from unittest.mock import patch
-from scores.src.blueprints.scores import get_scores_blueprint
+from src.blueprints.scores import get_scores_blueprint
 
 
 class TestScoresBlueprint(unittest.TestCase):
@@ -10,38 +9,31 @@ class TestScoresBlueprint(unittest.TestCase):
         app.register_blueprint(get_scores_blueprint())
         self.client = app.test_client()
 
-    def tearDown(self):
-        patch.stopall()
-
-    @patch(
-        "src.commands.GetScores.execute",
-        return_value=[
-            {
-                "offerId": "id1",
-                "score": 10.2,
-            }
-        ],
-    )
-    def test_list_scores(self, mock_get_scores):
+    def test_list_scores(self):
         response = self.client.post(
             "/scores",
+            json=[
+                {
+                    "offerId": "id1",
+                    "offer": 100,
+                    "size": "MEDIUM",
+                    "bagCost": 50,
+                }
+            ],
         )
-        mock_get_scores.assert_called_once()
         self.assertEqual(response.status_code, 200)
         self.assertEqual(
             response.get_json(),
             [
                 {
                     "offerId": "id1",
-                    "score": 10.2,
+                    "score": 75.0,
                 }
             ],
         )
 
-    @patch("src.commands.ResetDatabase.execute")
-    def test_reset_db(self, mock_reset_db):
-        response = self.client.score("/scores/reset")
-        mock_reset_db.assert_called_once()
+    def test_reset_db(self):
+        response = self.client.post("/scores/reset")
         self.assertEqual(response.status_code, 200)
         self.assertEqual(
             response.get_json(),
