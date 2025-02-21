@@ -10,9 +10,29 @@ spec:
         paths:
           - pathType: Prefix
             path: /users
-            backend: 
+            backend:
               service:
                 name: users-service
                 port:
                   number: 80
-        
+          - pathType: Prefix
+            path: /posts
+            backend:
+              service:
+                name: posts-service
+                port:
+                  number: 80
+          - pathType: Prefix
+            path: /routes
+            backend:
+              service:
+                name: routes-service
+                port:
+                  number: 80
+          - pathType: Prefix
+            path: /offers
+            backend:
+              service:
+                name: offers-service
+                port:
+                  number: 80

@@ -1,0 +1,59 @@
+###################################
+# Scores
+###################################
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: scores
+  labels:
+    app: scores
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: scores
+  template:
+    metadata:
+      labels:
+        app: scores
+    spec:
+      containers:
+        - name: scores
+          image: us-central1-docker.pkg.dev/s202511-proyecto-grupo2/container-registry-s202511-proyecto-grupo2/scores:1.0
+          ports:
+            - containerPort: 3004
+          imagePullPolicy: Always
+          resources:
+            limits:
+              memory: "512Mi"
+              cpu: "500m"
+            requests:
+              memory: "256Mi"
+              cpu: "250m"
+---
+apiVersion: cloud.google.com/v1
+kind: BackendConfig
+metadata:
+  name: proyecto-scores-config
+spec:
+  healthCheck:
+    checkIntervalSec: 30
+    port: 3004
+    type: HTTP
+    requestPath: /scores/ping
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: scores-service
+  annotations:
+    cloud.google.com/backend-config: '{"default": "proyecto-scores-config"}'
+spec:
+  type: NodePort # LoadBalancer
+  selector:
+    app: scores
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 3004
+      nodePort: 31010
