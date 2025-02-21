@@ -85,6 +85,7 @@ spec:
       port: 80
       targetPort: 3000
       nodePort: 31010
+
 ---
 ###################################
 # Posts
@@ -173,6 +174,7 @@ spec:
       port: 80
       targetPort: 3001
       nodePort: 31010
+
 ---
 ###################################
 # Routes
@@ -234,6 +236,7 @@ spec:
                   key: name
             - name: USERS_PATH
               value: "http://users-service"
+              
 ---
 apiVersion: cloud.google.com/v1
 kind: BackendConfig
@@ -245,6 +248,7 @@ spec:
     port: 3002
     type: HTTP
     requestPath: /routes/ping
+
 ---
 apiVersion: v1
 kind: Service
@@ -253,7 +257,7 @@ metadata:
   annotations:
     cloud.google.com/backend-config: '{"default": "proyecto-routes-config"}'
 spec:
-  type: NodePort # LoadBalancer
+  type: NodePort #LoadBalancer
   selector:
     app: routes
   ports:
@@ -350,4 +354,3 @@ spec:
       targetPort: 3003
       nodePort: 31010
 ---
-

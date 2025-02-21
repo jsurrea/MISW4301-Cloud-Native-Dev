@@ -1,10 +1,12 @@
 import pytest
-from datetime import datetime, timezone
+from datetime import datetime, timezone, timedelta
 from sqlalchemy.exc import IntegrityError
 from src.commands.create_route import CreateRoute
 from src.models import Route
 from src.errors import BadRequest, PreconditionFailed, Unauthorized, Forbidden
 from unittest.mock import Mock, patch
+
+now = datetime.now(timezone.utc)
 
 # Mock de la respuesta HTTP para validar el token
 def mock_validate_token(token):
@@ -29,10 +31,12 @@ def test_create_route_success(mocker):
         "destinyAirportCode": "LHR",
         "destinyCountry": "United Kingdom",
         "bagCost": 50.0,
-        "plannedStartDate": "2025-02-07T04:17:05.981Z",
-        "plannedEndDate": "2025-02-15T04:17:05.981Z",
+        "plannedStartDate": (now + timedelta(days=1)).isoformat(timespec="milliseconds") + "Z",
+        "plannedEndDate": (now + timedelta(days=8)).isoformat(timespec="milliseconds") + "Z"
         "token": "Bearer valid_token"
     }
+
+    print(route_data["plannedStartDate"])
 
     # Crear el trayecto
     result = CreateRoute(**route_data).execute()
@@ -58,8 +62,8 @@ def test_create_route_invalid_token(mocker):
         "destinyAirportCode": "LHR",
         "destinyCountry": "United Kingdom",
         "bagCost": 50.0,
-        "plannedStartDate": "2025-02-07T04:17:05.981Z",
-        "plannedEndDate": "2025-02-15T04:17:05.981Z",
+        "plannedStartDate": (now + timedelta(days=1)).isoformat(timespec="milliseconds") + "Z",
+        "plannedEndDate": (now + timedelta(days=8)).isoformat(timespec="milliseconds") + "Z"
         "token": "Bearer invalid_token"
     }
 
@@ -80,8 +84,8 @@ def test_create_route_missing_fields(mocker):
         "destinyAirportCode": "LHR",
         "destinyCountry": "United Kingdom",
         "bagCost": 50.0,
-        "plannedStartDate": "2025-02-07T04:17:05.981Z",
-        "plannedEndDate": "2025-02-15T04:17:05.981Z",
+        "plannedStartDate": (now + timedelta(days=1)).isoformat(timespec="milliseconds") + "Z",
+        "plannedEndDate": (now + timedelta(days=8)).isoformat(timespec="milliseconds") + "Z"
         "token": "Bearer valid_token"
     }
 
@@ -102,8 +106,8 @@ def test_create_route_invalid_date_format(mocker):
         "destinyAirportCode": "LHR",
         "destinyCountry": "United Kingdom",
         "bagCost": 50.0,
-        "plannedStartDate": "2025-03-15 10:00:00Z",  # Formato inválido
-        "plannedEndDate": "2025-02-15T04:17:05.981Z",
+        "plannedStartDate": "2125-03-15 10:00:00Z",  # Formato inválido
+        "plannedEndDate": "2125-02-15T04:17:05.981Z",
         "token": "Bearer valid_token"
     }
 
@@ -124,8 +128,8 @@ def test_create_route_invalid_dates(mocker):
         "destinyAirportCode": "LHR",
         "destinyCountry": "United Kingdom",
         "bagCost": 50.0,
-        "plannedStartDate": "2025-02-15T04:17:05.981Z",
-        "plannedEndDate": "2025-02-07T04:17:05.981Z",
+        "plannedStartDate": (now + timedelta(days=8)).isoformat(timespec="milliseconds") + "Z",
+        "plannedEndDate": (now + timedelta(days=1)).isoformat(timespec="milliseconds") + "Z"
         "token": "Bearer valid_token"
     }
 
@@ -150,8 +154,8 @@ def test_create_route_duplicate_flightId(mocker):
         "destinyAirportCode": "LHR",
         "destinyCountry": "United Kingdom",
         "bagCost": 50.0,
-        "plannedStartDate": "2025-02-07T04:17:05.981Z",
-        "plannedEndDate": "2025-02-15T04:17:05.981Z",
+        "plannedStartDate": (now + timedelta(days=1)).isoformat(timespec="milliseconds") + "Z",
+        "plannedEndDate": (now + timedelta(days=8)).isoformat(timespec="milliseconds") + "Z"
         "token": "Bearer valid_token"
     }
 
@@ -169,8 +173,8 @@ def test_create_route_no_token(mocker):
         "destinyAirportCode": "LHR",
         "destinyCountry": "United Kingdom",
         "bagCost": 50.0,
-        "plannedStartDate": "2025-02-07T04:17:05.981Z",
-        "plannedEndDate": "2025-02-15T04:17:05.981Z",
+        "plannedStartDate": (now + timedelta(days=1)).isoformat(timespec="milliseconds") + "Z",
+        "plannedEndDate": (now + timedelta(days=8)).isoformat(timespec="milliseconds") + "Z"
         "token": None  # Sin token
     }
 
