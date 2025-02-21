@@ -7,6 +7,8 @@ from src.errors import BadRequest, PreconditionFailed, Unauthorized, Forbidden
 from unittest.mock import Mock, patch
 
 now = datetime.now(timezone.utc)
+start_date = (now + timedelta(days=1)).isoformat(timespec="milliseconds") + "Z"
+end_date = (now + timedelta(days=8)).isoformat(timespec="milliseconds") + "Z"
 
 # Mock de la respuesta HTTP para validar el token
 def mock_validate_token(token):
@@ -31,8 +33,8 @@ def test_create_route_success(mocker):
         "destinyAirportCode": "LHR",
         "destinyCountry": "United Kingdom",
         "bagCost": 50.0,
-        "plannedStartDate": (now + timedelta(days=1)).isoformat(timespec="milliseconds") + "Z",
-        "plannedEndDate": (now + timedelta(days=8)).isoformat(timespec="milliseconds") + "Z"
+        "plannedStartDate": start_date.replace("+00:00", ""),
+        "plannedEndDate": end_date.replace("+00:00", ""),
         "token": "Bearer valid_token"
     }
 
@@ -62,8 +64,8 @@ def test_create_route_invalid_token(mocker):
         "destinyAirportCode": "LHR",
         "destinyCountry": "United Kingdom",
         "bagCost": 50.0,
-        "plannedStartDate": (now + timedelta(days=1)).isoformat(timespec="milliseconds") + "Z",
-        "plannedEndDate": (now + timedelta(days=8)).isoformat(timespec="milliseconds") + "Z"
+        "plannedStartDate": start_date.replace("+00:00", ""),
+        "plannedEndDate": end_date.replace("+00:00", ""),
         "token": "Bearer invalid_token"
     }
 
@@ -84,8 +86,8 @@ def test_create_route_missing_fields(mocker):
         "destinyAirportCode": "LHR",
         "destinyCountry": "United Kingdom",
         "bagCost": 50.0,
-        "plannedStartDate": (now + timedelta(days=1)).isoformat(timespec="milliseconds") + "Z",
-        "plannedEndDate": (now + timedelta(days=8)).isoformat(timespec="milliseconds") + "Z"
+        "plannedStartDate": start_date.replace("+00:00", ""),
+        "plannedEndDate": end_date.replace("+00:00", ""),
         "token": "Bearer valid_token"
     }
 
@@ -128,8 +130,8 @@ def test_create_route_invalid_dates(mocker):
         "destinyAirportCode": "LHR",
         "destinyCountry": "United Kingdom",
         "bagCost": 50.0,
-        "plannedStartDate": (now + timedelta(days=8)).isoformat(timespec="milliseconds") + "Z",
-        "plannedEndDate": (now + timedelta(days=1)).isoformat(timespec="milliseconds") + "Z"
+        "plannedStartDate": end_date.replace("+00:00", ""),
+        "plannedEndDate": start_date.replace("+00:00", ""),
         "token": "Bearer valid_token"
     }
 
@@ -154,8 +156,8 @@ def test_create_route_duplicate_flightId(mocker):
         "destinyAirportCode": "LHR",
         "destinyCountry": "United Kingdom",
         "bagCost": 50.0,
-        "plannedStartDate": (now + timedelta(days=1)).isoformat(timespec="milliseconds") + "Z",
-        "plannedEndDate": (now + timedelta(days=8)).isoformat(timespec="milliseconds") + "Z"
+        "plannedStartDate": start_date.replace("+00:00", ""),
+        "plannedEndDate": end_date.replace("+00:00", ""),
         "token": "Bearer valid_token"
     }
 
@@ -173,8 +175,8 @@ def test_create_route_no_token(mocker):
         "destinyAirportCode": "LHR",
         "destinyCountry": "United Kingdom",
         "bagCost": 50.0,
-        "plannedStartDate": (now + timedelta(days=1)).isoformat(timespec="milliseconds") + "Z",
-        "plannedEndDate": (now + timedelta(days=8)).isoformat(timespec="milliseconds") + "Z"
+        "plannedStartDate": start_date.replace("+00:00", ""),
+        "plannedEndDate": end_date.replace("+00:00", ""),
         "token": None  # Sin token
     }
 

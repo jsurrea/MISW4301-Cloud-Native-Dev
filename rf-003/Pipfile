@@ -4,21 +4,15 @@ verify_ssl = true
 name = "pypi"
 
 [packages]
-python-dotenv = "*"
 flask = "*"
-marshmallow = "*"
-pytz = "*"
-marshmallow-enum = "*"
-cffi = "*"
-pycryptodome = "*"
+python-dotenv = "*"
 pytest = "*"
 pytest-cov = "*"
 pytest-mock = "*"
-psycopg2-binary = "*"
 requests = "*"
-sqlalchemy = "*"
+pytz = "*"
+
+[dev-packages]
 
 [requires]
 python_version = "3.9"
-
-[dev-packages]
