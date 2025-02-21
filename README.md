@@ -50,6 +50,7 @@ El sistema se basa en una arquitectura de microservicios, con cuatro componentes
 │   ├── README.md
 │   ├── src
 │   └── tests
+│
 └── scores # Microservicio de utilidades
     ├── Dockerfile
     ├── Pipfile
