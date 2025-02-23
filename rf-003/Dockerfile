@@ -5,6 +5,7 @@ WORKDIR /app
 COPY . .
 
 RUN pip install pipenv
+RUN pip install importlib_metadata
 RUN pip install requests
 RUN pipenv install --system
 
