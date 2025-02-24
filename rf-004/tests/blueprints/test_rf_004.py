@@ -38,7 +38,7 @@ def test_create_offer_success(mock_saga_logger, mock_score_operations, mock_offe
 
     assert response.status_code == 201
     assert response.json["data"]["id"] == "offer123"
-    assert response.json["msg"] == "Offer created successfully"
+    assert response.json["msg"] == "Offer created successfully with a score of " + str(mock_score_operations.return_value.computed_score)
 
 # Test para `/rf004/ping`
 def test_ping(client):

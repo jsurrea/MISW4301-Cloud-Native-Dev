@@ -59,10 +59,9 @@ def create_offer_rf004(id):
                 "id": offer_info.get("id"),
                 "userId": offer_info.get("userId"),
                 "createdAt": offer_info.get("createdAt"),
-                "postId": id,
-                "score": score_cmd.computed_score,
+                "postId": id
             },
-            "msg": "Offer created successfully"
+            "msg": "Offer created successfully with a score of " + str(score_cmd.computed_score)
         }
         return jsonify(response_data), 201
 
