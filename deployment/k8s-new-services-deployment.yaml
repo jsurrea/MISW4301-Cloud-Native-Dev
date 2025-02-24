@@ -56,7 +56,7 @@ spec:
     - protocol: TCP
       port: 80
       targetPort: 3004
-      nodePort: 31010
+      nodePort: 31014
 
 ###################################
 # RF-005
@@ -79,7 +79,7 @@ spec:
     spec:
       containers:
         - name: rf005
-          image: <Imagen cuando la suba y pruebe>
+          image: us-central1-docker.pkg.dev/s202511-proyecto-grupo2/container-registry-s202511-proyecto-grupo2/rf005:1.0
           ports:
             - containerPort: 3005
           imagePullPolicy: Always
@@ -120,4 +120,4 @@ spec:
     - protocol: TCP
       port: 80
       targetPort: 3005
-      nodePort: 31010
+      nodePort: 31015

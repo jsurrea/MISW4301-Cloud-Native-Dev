@@ -173,7 +173,7 @@ spec:
     - protocol: TCP
       port: 80
       targetPort: 3001
-      nodePort: 31010
+      nodePort: 31011
 
 ---
 ###################################
@@ -264,7 +264,7 @@ spec:
     - protocol: TCP
       port: 80
       targetPort: 3002
-      nodePort: 31010
+      nodePort: 31012
 ---
 ###################################
 # Offers
@@ -352,5 +352,5 @@ spec:
     - protocol: TCP
       port: 80
       targetPort: 3003
-      nodePort: 31010
+      nodePort: 31013
 ---
