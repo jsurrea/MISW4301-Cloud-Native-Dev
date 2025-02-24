@@ -11,7 +11,7 @@ class PostInfo(BaseCommand):
     def execute(self):
         
         if not self.bearer or not self.bearer.startswith("Bearer "):
-            raise Unauthorized()
+            raise Forbidden()
         
         user_id = GetOperation(type_op = "check_user", bearer = self.bearer).execute().get("id")
 

@@ -36,3 +36,10 @@ spec:
                 name: offers-service
                 port:
                   number: 80
+          - pathType: Prefix
+            path: /rf005
+            backend: 
+              service:
+                name: rf005-service
+                port:
+                  number: 80

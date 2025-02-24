@@ -57,3 +57,67 @@ spec:
       port: 80
       targetPort: 3004
       nodePort: 31010
+
+###################################
+# RF-005
+###################################
+apiVersion: apps/v1
+kind: Deployment
+metadata: 
+  name: rf005
+  labels:
+    app: rf005
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: rf005
+  template:
+    metadata:
+      labels:
+        app: rf005
+    spec:
+      containers:
+        - name: rf005
+          image: <Imagen cuando la suba y pruebe>
+          ports:
+            - containerPort: 3005
+          imagePullPolicy: Always
+          env:
+            - name: USERS_PATH
+              value: "http://users-service"
+            - name: POSTS_PATH
+              value: "http://posts-service"
+            - name: ROUTES_PATH
+              value: "http://routes-service"
+            - name: OFFERS_PATH
+              value: "http://offers-service"
+            - name: SCORES_PATH
+              value: "http://scores-service"
+---
+apiVersion: cloud.google.com/v1
+kind: BackendConfig
+metadata:
+  name: proyecto-rf005-config
+spec:
+  healthCheck:
+    checkIntervalSec: 30
+    port: 3005
+    type: HTTP
+    requestPath: /rf005/ping
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: rf005-service
+  annotations:
+    cloud.google.com/backend-config: '{"default": "proyecto-rf005-config"}'
+spec:
+  type: NodePort #LoadBalancer
+  selector:
+    app: rf005
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 3005
+      nodePort: 31010

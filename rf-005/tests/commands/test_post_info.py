@@ -113,14 +113,14 @@ class TestPostInfo():
 
         try:
             PostInfo(post_id, bearer).execute()
-        except(Unauthorized) as e:
+        except(Forbidden) as e:
             assert 1 == 1, f'Exception raised'
 
         bearer = ""
 
         try:
             PostInfo(post_id, bearer).execute()
-        except(Unauthorized) as e:
+        except(Forbidden) as e:
             assert 1 == 1, f'Exception raised'
 
     def test_post_info_invalid_id(self, mocker):
