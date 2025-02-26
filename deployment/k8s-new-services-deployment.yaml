@@ -121,3 +121,63 @@ spec:
       port: 80
       targetPort: 3005
       nodePort: 31015
+      
+###################################
+# RF-003
+###################################
+apiVersion: apps/v1
+kind: Deployment
+metadata: 
+  name: rf003
+  labels:
+    app: rf003
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: rf003
+  template:
+    metadata:
+      labels:
+        app: rf003
+    spec:
+      containers:
+        - name: rf003
+          image: us-central1-docker.pkg.dev/s202511-proyecto-grupo2/container-registry-s202511-proyecto-grupo2/rf003:1.0
+          ports:
+            - containerPort: 3010
+          imagePullPolicy: Always
+          env:
+            - name: USERS_PATH
+              value: "http://users-service"
+            - name: POSTS_PATH
+              value: "http://posts-service"
+            - name: ROUTES_PATH
+              value: "http://routes-service"
+---
+apiVersion: cloud.google.com/v1
+kind: BackendConfig
+metadata:
+  name: proyecto-rf003-config
+spec:
+  healthCheck:
+    checkIntervalSec: 30
+    port: 3010
+    type: HTTP
+    requestPath: /rf003/ping
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: rf003-service
+  annotations:
+    cloud.google.com/backend-config: '{"default": "proyecto-rf003-config"}'
+spec:
+  type: NodePort #LoadBalancer
+  selector:
+    app: rf003
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 3010
+      nodePort: 31017
