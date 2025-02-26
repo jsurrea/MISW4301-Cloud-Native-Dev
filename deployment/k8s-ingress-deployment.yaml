@@ -37,10 +37,16 @@ spec:
                 port:
                   number: 80
           - pathType: Prefix
-          - path: /rf003
-          - backend:
+            path: /rf003
+            backend: 
               service:
                 name: rf003-service
+                port:
+                  number: 80
+          - path: /rf004
+          - backend:
+              service:
+                name: rf004-service
                 port:
                   number: 80
           - pathType: Prefix

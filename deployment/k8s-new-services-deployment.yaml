@@ -58,6 +58,74 @@ spec:
       targetPort: 3004
       nodePort: 31014
 
+
+
+###################################
+# RF-004
+###################################
+apiVersion: apps/v1
+kind: Deployment
+metadata: 
+  name: rf004
+  labels:
+    app: rf004
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: rf004
+  template:
+    metadata:
+      labels:
+        app: rf004
+    spec:
+      containers:
+        - name: rf004
+          image: us-central1-docker.pkg.dev/s202511-proyecto-grupo2/container-registry-s202511-proyecto-grupo2/rf004:1.0
+          ports:
+            - containerPort: 3006
+          imagePullPolicy: Always
+          env:
+            - name: USERS_PATH
+              value: "http://users-service"
+            - name: POSTS_PATH
+              value: "http://posts-service"
+            - name: ROUTES_PATH
+              value: "http://routes-service"
+            - name: OFFERS_PATH
+              value: "http://offers-service"
+            - name: SCORES_PATH
+              value: "http://scores-service"
+---
+apiVersion: cloud.google.com/v1
+kind: BackendConfig
+metadata:
+  name: proyecto-rf004-config
+spec:
+  healthCheck:
+    checkIntervalSec: 30
+    port: 3006
+    type: HTTP
+    requestPath: /rf004/ping
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: rf004-service
+  annotations:
+    cloud.google.com/backend-config: '{"default": "proyecto-rf004-config"}'
+spec:
+  type: NodePort #LoadBalancer
+  selector:
+    app: rf004
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 3006
+      nodePort: 31016
+
+
+
 ###################################
 # RF-005
 ###################################
