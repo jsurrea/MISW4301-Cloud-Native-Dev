@@ -29,7 +29,7 @@ spec:
               cpu: "500m"
             requests:
               memory: "256Mi"
-              cpu: "250m"
+              cpu: "200m"
 ---
 apiVersion: cloud.google.com/v1
 kind: BackendConfig
@@ -58,7 +58,7 @@ spec:
       targetPort: 3004
       nodePort: 31014
 
-
+---
 
 ###################################
 # RF-004
@@ -85,6 +85,13 @@ spec:
           ports:
             - containerPort: 3006
           imagePullPolicy: Always
+          resources:
+            limits:
+              memory: "512Mi"
+              cpu: "200m"
+            requests:
+              memory: "256Mi"
+              cpu: "200m"
           env:
             - name: USERS_PATH
               value: "http://users-service"
@@ -124,7 +131,7 @@ spec:
       targetPort: 3006
       nodePort: 31016
 
-
+---
 
 ###################################
 # RF-005
@@ -151,6 +158,13 @@ spec:
           ports:
             - containerPort: 3005
           imagePullPolicy: Always
+          resources:
+            limits:
+              memory: "512Mi"
+              cpu: "200m"
+            requests:
+              memory: "256Mi"
+              cpu: "200m"
           env:
             - name: USERS_PATH
               value: "http://users-service"
@@ -189,7 +203,7 @@ spec:
       port: 80
       targetPort: 3005
       nodePort: 31015
-      
+---   
 ###################################
 # RF-003
 ###################################
@@ -215,6 +229,13 @@ spec:
           ports:
             - containerPort: 3010
           imagePullPolicy: Always
+          resources:
+            limits:
+              memory: "512Mi"
+              cpu: "200m"
+            requests:
+              memory: "256Mi"
+              cpu: "200m"
           env:
             - name: USERS_PATH
               value: "http://users-service"
@@ -249,3 +270,4 @@ spec:
       port: 80
       targetPort: 3010
       nodePort: 31017
+---

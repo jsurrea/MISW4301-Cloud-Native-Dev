@@ -26,10 +26,10 @@ spec:
           resources:
             limits:
               memory: "512Mi"
-              cpu: "500m"
+              cpu: "200m"
             requests:
               memory: "256Mi"
-              cpu: "250m"
+              cpu: "200m"
           env:
             - name: DB_USER
               valueFrom:
@@ -115,10 +115,10 @@ spec:
           resources:
             limits:
               memory: "512Mi"
-              cpu: "500m"
+              cpu: "200m"
             requests:
               memory: "256Mi"
-              cpu: "250m"
+              cpu: "200m"
           env:
             - name: DB_USER
               valueFrom:
@@ -204,10 +204,10 @@ spec:
           resources:
             limits:
               memory: "512Mi"
-              cpu: "500m"
+              cpu: "200m"
             requests:
               memory: "256Mi"
-              cpu: "250m"
+              cpu: "200m"
           env:
             - name: DB_USER
               valueFrom:
@@ -294,10 +294,10 @@ spec:
           resources:
             limits:
               memory: "512Mi"
-              cpu: "500m"
+              cpu: "200m"
             requests:
               memory: "256Mi"
-              cpu: "250m"
+              cpu: "200m"
           env:
             - name: DB_USER
               valueFrom:
