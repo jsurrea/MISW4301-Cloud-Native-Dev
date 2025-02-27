@@ -116,7 +116,7 @@ Como proveedor de nube, se hace uso de la plataforma Google Cloud (GCP) y del or
 
 Para realizar el despliegue, es necesario contar con permisos de acceso al proyecto de GCP y haberlo configurado desde la terminal shell de Google CLI con un correo válido y una zona horaria us-central-1. 
 
-Adicionalmente, se debe contar con una base de datos creada en Cloud SQL, en la cual se van a almacenar los datos relacionados con los microservicios originales y el microservicio de Scores en cuatro tablas independientes entre sí.
+Adicionalmente, se debe contar con una base de datos creada en Cloud SQL, en la cual se van a almacenar los datos relacionados con los microservicios originales en cuatro tablas independientes entre sí.
 
 A continuación, desde el directorio `deployments` del proyecto, ejecutar en orden los siguientes comandos:
 
