@@ -1,7 +1,7 @@
 from .base_command import BaseCommand
 from ..errors import Forbidden, Unauthorized
 from ..session import Session
-from ..models import User, UserJsonSchema
+from ..models import User, UserJsonSchema, StatusEnum
 from pytz import timezone
 from datetime import datetime
 from datetime import timezone as tz
@@ -12,7 +12,6 @@ class UserInfo(BaseCommand):
         self.bearer = bearer
         
     def execute(self):
-
         if not self.bearer or not self.bearer.startswith('Bearer '):
             raise Forbidden()
         
@@ -26,6 +25,11 @@ class UserInfo(BaseCommand):
             session.close()
             raise Unauthorized()
         
+        if user.status != StatusEnum.VERIFICADO:
+            session.close()
+            raise Unauthorized()
+        
+
         expiresAt = user.expireAt.replace(tzinfo=tz.utc)
         schema = UserJsonSchema()
         json = schema.dump(user)

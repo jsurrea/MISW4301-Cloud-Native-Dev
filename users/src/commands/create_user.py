@@ -1,3 +1,4 @@
+from .send_verification_request import SendVerificationRequest
 from .base_command import BaseCommand
 from ..errors import BadRequest, PreconditionFailed
 from ..session import Session
@@ -58,9 +59,12 @@ class CreateUser(BaseCommand):
         id = str(user.id)
         createdAt = str(user.createdAt.isoformat(timespec='seconds'))
 
+        verification_response = SendVerificationRequest(user).execute()
+
         session.close()
 
-        return id, createdAt 
+
+        return id, createdAt, verification_response
 
 
 
