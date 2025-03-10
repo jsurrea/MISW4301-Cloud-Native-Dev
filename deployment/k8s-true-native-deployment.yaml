@@ -1,0 +1,66 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: truenative
+  labels:
+    app: truenative
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: truenative
+  template:
+    metadata:
+      labels:
+        app: truenative
+    spec:
+      containers:
+        - name: truenative
+          image: us-central1-docker.pkg.dev/s202511-proyecto-grupo2/container-registry-s202511-proyecto-grupo2/true-native:2.0.0
+          ports:
+            - containerPort: 3000
+          imagePullPolicy: Always
+          imagePullPolicy: Always
+          resources:
+            limits:
+              memory: "512Mi"
+              cpu: "200m"
+            requests:
+              memory: "256Mi"
+              cpu: "200m"
+          env:
+            - name: "SECRET_TOKEN"
+              valueFrom:
+                secretKeyRef:
+                  name: truenative-secret
+                  key: SECRET_TOKEN
+
+---
+apiVersion: cloud.google.com/v1
+kind: BackendConfig
+metadata:
+  name: truenative-config
+spec:
+  healthCheck:
+    checkIntervalSec: 30
+    port: 3000
+    type: HTTP
+    requestPath: /native/ping
+
+---
+kind: Service
+apiVersion: v1
+metadata:
+  name: service-truenative
+  annotations:
+    cloud.google.com/backend-config: '{"default": "truenative-config"}'
+spec:
+  type: LoadBalancer
+  selector:
+    app: truenative
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 3000
+      nodePort: 31018
+---
