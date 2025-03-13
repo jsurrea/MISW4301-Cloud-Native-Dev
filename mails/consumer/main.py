@@ -2,7 +2,8 @@ import os
 import json
 import requests
 
-resend_api_key = os.getenv('RESEND_API_KEY')
+mailjet_api_key = os.getenv('MAILJET_API_KEY')
+mailjet_secret_key = os.getenv('MAILJET_SECRET_KEY')
 
 def process_email_task(request):    
     # Decodificar datos
@@ -17,20 +18,30 @@ def process_email_task(request):
         error = json.dumps({"error": "Datos incompletos"})
         return (error, 400, {'Content-Type': 'application/json'})
 
-    # Construir payload para Resend
     payload = {
-        "from": email_data["from"],
-        "to": email_data["to"],
-        "subject": email_data["subject"],
-        "html": email_data["body"]
-    }
+        "Messages": [
+            {
+                "From": {
+                    "Email": email_data["from"],
+                    "Name": "TRUE NATIVE DEVELOPMENT TEAM"
+                },
+                "To": [
+                    {
+                        "Email": email_data["to"]
+                    }
+                ],
+                "Subject": email_data["subject"],
+                "HTMLPart": email_data["body"]
+            }
+        ]
+	}
     
     # Enviar correo
     try:
         response = requests.post(
-            "https://api.resend.com/emails",
+            "https://api.mailjet.com/v3.1/send",
+            auth=(mailjet_api_key, mailjet_secret_key),
             headers={
-                "Authorization": f"Bearer {resend_api_key}",
                 "Content-Type": "application/json"
             },
             json=payload

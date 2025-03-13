@@ -206,3 +206,4 @@ La función en el contexto de la aplicación recibe tareas de una cola configura
 ## Autor
 
 [Nicolás Rincón Sánchez](https://github.com/nrincon2302) - <n.rincon4@uniandes.edu.co>
+
