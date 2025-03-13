@@ -20,7 +20,7 @@ class User(Model, Base):
     password = Column(String)
     salt = Column(String)
     token = Column(String, nullable = True, default = None)
-    status = Column(Enum(StatusEnum), default = StatusEnum.NO_VERIFICADO)
+    status = Column(Enum(StatusEnum), default = StatusEnum.POR_VERIFICAR)
     expireAt = Column(DateTime, nullable = True, default = None)
 
     def __init__(self, username, email, password, salt, phoneNumber = None, dni = None, fullName = None):

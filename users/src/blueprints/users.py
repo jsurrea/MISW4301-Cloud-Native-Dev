@@ -1,4 +1,8 @@
+import hashlib
+import os
 from flask import Blueprint, request, jsonify
+
+from ..commands.process_verification_callback import ProcessVerificationCallback
 from ..commands.create_user import CreateUser
 from ..commands.reset_database import ResetDatabase
 from ..commands.update_user import UpdateUser
@@ -10,8 +14,8 @@ users_blueprint = Blueprint('users', __name__)
 @users_blueprint.route('/users', methods = ['POST'])
 def post_user():
     json = request.get_json()
-    id, createdAt = CreateUser(json.get('username', None), json.get('password', None), json.get('email', None), json.get('dni', None), json.get('fullName', None), json.get('phoneNumber', None)).execute()
-    return jsonify({"id": id, "createdAt": createdAt}), 201
+    id, createdAt, verification_response = CreateUser(json.get('username', None), json.get('password', None), json.get('email', None), json.get('dni', None), json.get('fullName', None), json.get('phoneNumber', None)).execute()
+    return jsonify({"id": id, "createdAt": createdAt, "verification": verification_response}), 201
 
 @users_blueprint.route('/users/<string:id>', methods = ['PATCH'])
 def patch_user(id):
@@ -40,5 +44,8 @@ def reset_db():
     ResetDatabase().execute()
     return jsonify({"msg": "Todos los datos fueron eliminados"}), 200
 
-
-
+@users_blueprint.route('/users/verification-callback', methods=['PATCH'])
+def verification_callback():
+    data = request.get_json()
+    message = ProcessVerificationCallback(data).execute()
+    return jsonify({"msg": message}), 200
