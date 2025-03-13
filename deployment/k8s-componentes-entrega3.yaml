@@ -1,0 +1,77 @@
+###################################
+# Correo - Servidor
+###################################
+apiVersion: apps/v1
+kind: Deployment
+metadata: 
+  name: mail
+  labels:
+    app: mail
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: mail
+  template:
+    metadata:
+      labels:
+        app: mail
+    spec:
+      serviceAccountName: clouddevs-mail-producer
+      containers:
+        - name: mail
+          image: us-central1-docker.pkg.dev/s202511-proyecto-grupo2/container-registry-s202511-proyecto-grupo2/mail:1.0
+          ports:
+            - containerPort: 4001
+          imagePullPolicy: Always
+          resources:
+            limits:
+              memory: "512Mi"
+              cpu: "200m"
+            requests:
+              memory: "256Mi"
+              cpu: "200m"
+          env:
+            - name: LOCATION_ID
+              valueFrom:
+                secretKeyRef:
+                  name: mailsecrets
+                  key: LOCATION_ID
+            - name: PROJECT_ID
+              valueFrom:
+                secretKeyRef:
+                  name: mailsecrets
+                  key: PROJECT_ID
+            - name: QUEUE_ID
+              valueFrom:
+                secretKeyRef:
+                  name: mailsecrets
+                  key: QUEUE_ID
+---
+apiVersion: cloud.google.com/v1
+kind: BackendConfig
+metadata:
+  name: proyecto-mail-config
+spec:
+  healthCheck:
+    checkIntervalSec: 30
+    port: 4001
+    type: HTTP
+    requestPath: /mail/ping
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: mail-service
+  annotations:
+    cloud.google.com/backend-config: '{"default": "proyecto-mail-config"}'
+spec:
+  type: LoadBalancer #LoadBalancer
+  selector:
+    app: mail
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 4001
+      nodePort: 31019
+---
