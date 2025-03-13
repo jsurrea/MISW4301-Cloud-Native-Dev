@@ -179,6 +179,65 @@ services:
     ports:
       - "3004:3004"
 
+  credit-cards:
+    build: ./credit-cards
+    container_name: credit-cards
+    environment:
+      DB_USER: postgres
+      DB_PASSWORD: password
+      DB_HOST: credit-cards-db
+      DB_PORT: 5432
+      DB_NAME: credit_cards
+      USERS_PATH: http://users:3000
+      CREDIT_CARDS_PATH: http://34.54.224.122/credit-cards
+      TRUE_NATIVE_PATH: http://34.122.14.222
+      EMAIL_PATH: http://mails:3000/mail/send-email
+      SECRET_TOKEN: clouddevstn
+      GOOGLE_APPLICATION_CREDENTIALS: "/app/service-account.json"
+    depends_on:
+      credit-cards-db:
+        condition: service_healthy
+    networks:
+      - app_net
+      - credit_cards_net
+    restart: always
+    ports:
+      - "3007:3007"
+    volumes:
+      - ./service-account.json:/app/service-account.json
+
+  credit-cards-db:
+    image: postgres:latest
+    container_name: credit-cards-db
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: password
+      POSTGRES_DB: credit_cards
+    networks:
+      - credit_cards_net
+    volumes:
+      - credit_cards_data:/var/lib/postgresql/data
+    restart: always
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d credit_cards"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+  
+  mails:
+    build: ./mails/producer
+    container_name: mails
+    networks:
+      - app_net
+    restart: always
+    ports:
+      - "6000:3000"
+    volumes:
+      - ./service-account.json:/app/service-account.json
+    environment:
+      GOOGLE_APPLICATION_CREDENTIALS: "/app/service-account.json"
+
 networks:
   app_net:
     driver: bridge
@@ -190,9 +249,12 @@ networks:
     driver: bridge
   route_net:
     driver: bridge
+  credit_cards_net:
+    driver: bridge
 
 volumes:
   users_data:
   posts_data:
   offers_data:
   routes_data:
+  credit_cards_data:

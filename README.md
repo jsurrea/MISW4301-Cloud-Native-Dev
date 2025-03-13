@@ -16,7 +16,7 @@ En los últimos años, el comercio electrónico y la logística han experimentad
 
 ## Estructura
 
-El sistema se basa en una arquitectura de microservicios, con ocho componentes principales:
+El sistema se basa en una arquitectura de microservicios, con los siguientes componentes principales:
 
 ```
 ├── LICENSE
@@ -65,6 +65,12 @@ El sistema se basa en una arquitectura de microservicios, con ocho componentes p
 │   ├── src
 │   └── tests
 │
+├── credit-cards # Microservicio de tarjetas de crédito
+│   ├── Dockerfile
+│   ├── Pipfile
+│   ├── README.md
+│   └── src
+│
 ├── rf-003 # Microservicio que responde al Requerimiento RF-003
 │   ├── Dockerfile
 │   ├── Pipfile
@@ -94,11 +100,11 @@ Cada microservicio tiene su propia documentación detallada en su respectivo `RE
 
 Dentro del archivo `secrets_template.yaml` se tienen las siguientes variables de entorno declaradas. Su objetivo es poder generar la conexión entre los microservicios y la base de datos en Cloud SQL.
 
-* user: El nombre de usuario administrador de la base de datos
-* password: La contraseña del usuario administrador de la base de datos
-* host: El entorno en el que ejecuta la base de datos
-* port: El número de puerto a través del que se comunican los servicios con la BD.
-* name: El nombre de la base de datos.
+- user: El nombre de usuario administrador de la base de datos
+- password: La contraseña del usuario administrador de la base de datos
+- host: El entorno en el que ejecuta la base de datos
+- port: El número de puerto a través del que se comunican los servicios con la BD.
+- name: El nombre de la base de datos.
 
 ## Ejecución en Local
 
@@ -112,9 +118,9 @@ Esto levantará los cuatro microservicios y todas sus dependencias.
 
 ## Despliegue en Nube
 
-Como proveedor de nube, se hace uso de la plataforma Google Cloud (GCP) y del orquestador de contenedores Kubernetes. 
+Como proveedor de nube, se hace uso de la plataforma Google Cloud (GCP) y del orquestador de contenedores Kubernetes.
 
-Para realizar el despliegue, es necesario contar con permisos de acceso al proyecto de GCP y haberlo configurado desde la terminal shell de Google CLI con un correo válido y una zona horaria us-central-1. 
+Para realizar el despliegue, es necesario contar con permisos de acceso al proyecto de GCP y haberlo configurado desde la terminal shell de Google CLI con un correo válido y una zona horaria us-central-1.
 
 Adicionalmente, se debe contar con una base de datos creada en Cloud SQL, en la cual se van a almacenar los datos relacionados con los microservicios originales en cuatro tablas independientes entre sí.
 
@@ -126,7 +132,7 @@ kubectl apply -f k8s-new-services-deployment.yaml
 kubectl apply -f k8s-ingress-deployment.yaml
 ```
 
-Esto levantará los ocho microservicios en el cluster de Kubernetes y el ingress que permitirá el enrutamiento hacia los endpoints de cada uno de los microservicios y de los requerimientos funcionales.
+Esto levantará los microservicios en el cluster de Kubernetes y el ingress que permitirá el enrutamiento hacia los endpoints de cada uno de los microservicios y de los requerimientos funcionales.
 
 ## Uso
 

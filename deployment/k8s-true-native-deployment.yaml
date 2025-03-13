@@ -20,14 +20,13 @@ spec:
           ports:
             - containerPort: 3000
           imagePullPolicy: Always
-          imagePullPolicy: Always
           resources:
             limits:
-              memory: "512Mi"
-              cpu: "200m"
-            requests:
               memory: "256Mi"
-              cpu: "200m"
+              cpu: "100m"
+            requests:
+              memory: "128Mi"
+              cpu: "100m"
           env:
             - name: "SECRET_TOKEN"
               valueFrom:
@@ -64,3 +63,4 @@ spec:
       targetPort: 3000
       nodePort: 31018
 ---
+
