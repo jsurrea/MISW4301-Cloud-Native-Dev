@@ -44,6 +44,7 @@ class ProcessVerificationCallback:
         # Notificar al usuario vía correo electrónico
         email_payload = {
             "to": user.email,
+            "from": "n.rincon4@uniandes.edu.co",
             "subject": "Resultado de verificación de identidad",
             "body": f"""
                 Estimado {user.fullName or user.username},
