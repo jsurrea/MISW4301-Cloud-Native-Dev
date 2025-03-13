@@ -37,30 +37,9 @@ spec:
                 port:
                   number: 80
           - pathType: Prefix
-            path: /rf003
-            backend: 
-              service:
-                name: rf003-service
-                port:
-                  number: 80
-          - pathType: Prefix
-            path: /rf004
+            path: /credit-cards
             backend:
               service:
-                name: rf004-service
-                port:
-                  number: 80
-          - pathType: Prefix
-            path: /rf005
-            backend: 
-              service:
-                name: rf005-service
-                port:
-                  number: 80
-          - pathType: Prefix
-            path: /native
-            backend:
-              service:
-                name: service-truenative
+                name: credit-cards-service
                 port:
                   number: 80

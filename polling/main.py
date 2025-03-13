@@ -23,25 +23,25 @@ def logic(webhook, objective):
     }
     
     if not webhook or 'method' not in webhook or 'url' not in webhook or 'successCode' not in webhook:
-        return "", 400
+        return "Webhook missing required fields", 400
     
     if not objective or 'method' not in objective or 'url' not in objective or 'waitCode' not in objective:
-        return "", 400
+        return "Objective missing required fields", 400
     
     if not isinstance(webhook['method'], str) or not isinstance(webhook['url'], str) or not isinstance(webhook['successCode'], int) or webhook['method'] not in switch_dict:
-        return "", 400
+        return "Webhook parameters are not valid", 400
     
     if not isinstance(objective['method'], str) or not isinstance(objective['url'], str) or not isinstance(objective['waitCode'], int) or objective['method'] not in switch_dict:
-        return "", 400
+        return "Objective parameters are not valid", 400
 
     try:
         http_operation = switch_dict[objective['method']]
         response_polling = http_operation(url = objective['url'], headers = objective.get('headers', None))
 
         if response_polling.status_code == objective['waitCode']:
-            return "", 400
+            return f"Wait code {response_polling.status_code} reached", 400
         
-        response_polling_body = response_polling.get_json()
+        response_polling_body = response_polling.json()
 
         webhook_body = {
             "code": response_polling.status_code,
@@ -52,12 +52,12 @@ def logic(webhook, objective):
         response_webhook = webhook_operation(url = webhook['url'], headers = webhook.get('headers', None), json = webhook_body)
 
         if response_webhook.status_code  != webhook['successCode']:
-            return "", 400
+            return f"Webhook failed with status code {response_webhook.status_code}", 400
         
-        return "", 200
+        return f"Webhook success with status code {response_webhook.status_code}", 200
 
     except Exception as e:
-        return "", 400
+        return f"An error occurred: {str(e)}", 500
     
 
 

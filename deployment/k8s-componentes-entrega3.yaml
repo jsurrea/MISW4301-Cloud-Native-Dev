@@ -30,7 +30,7 @@ spec:
               cpu: "200m"
             requests:
               memory: "256Mi"
-              cpu: "200m"
+              cpu: "100m"
           env:
             - name: LOCATION_ID
               valueFrom:
@@ -75,3 +75,105 @@ spec:
       targetPort: 4001
       nodePort: 31019
 ---
+###################################
+# Credit Cards (RF-006)
+###################################
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: credit-cards
+  labels:
+    app: credit-cards
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: credit-cards
+  template:
+    metadata:
+      labels:
+        app: credit-cards
+    spec:
+      serviceAccountName: clouddevs-cards-producer
+      containers:
+        - name: credit-cards
+          image: us-central1-docker.pkg.dev/s202511-proyecto-grupo2/container-registry-s202511-proyecto-grupo2/credit-cards:1.0
+          ports:
+            - containerPort: 3007
+
+          imagePullPolicy: Always
+          resources:
+            limits:
+              memory: "512Mi"
+              cpu: "200m"
+            requests:
+              memory: "256Mi"
+              cpu: "100m"
+          env:
+            - name: DB_USER
+              valueFrom:
+                secretKeyRef:
+                  name: appsecrets
+                  key: user
+            - name: DB_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: appsecrets
+                  key: password
+            - name: DB_HOST
+              valueFrom:
+                secretKeyRef:
+                  name: appsecrets
+                  key: host
+            - name: DB_PORT
+              valueFrom:
+                secretKeyRef:
+                  name: appsecrets
+                  key: port
+            - name: DB_NAME
+              valueFrom:
+                secretKeyRef:
+                  name: appsecrets
+                  key: name
+            - name: USERS_PATH
+              value: "http://users-service"
+            - name: CREDIT_CARDS_PATH
+              value: "http://34.54.224.122/credit-cards"
+            - name: TRUE_NATIVE_PATH
+              value: "http://34.122.14.222"
+            - name: EMAIL_PATH
+              value: "http://mail-service/mail/send-email"
+            - name: SECRET_TOKEN
+              valueFrom:
+                secretKeyRef:
+                  name: truenative-secret
+                  key: SECRET_TOKEN
+---
+apiVersion: cloud.google.com/v1
+kind: BackendConfig
+metadata:
+  name: proyecto-credit-cards-config
+spec:
+  healthCheck:
+    checkIntervalSec: 30
+    port: 3007
+    type: HTTP
+    requestPath: /credit-cards/ping
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: credit-cards-service
+  annotations:
+    cloud.google.com/backend-config: '{"default": "proyecto-credit-cards-config"}'
+spec:
+  type: NodePort
+  selector:
+    app: credit-cards
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 3007
+      nodePort: 31020
+---
+

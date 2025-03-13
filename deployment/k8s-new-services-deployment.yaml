@@ -25,11 +25,11 @@ spec:
           imagePullPolicy: Always
           resources:
             limits:
-              memory: "512Mi"
-              cpu: "500m"
-            requests:
               memory: "256Mi"
-              cpu: "200m"
+              cpu: "100m"
+            requests:
+              memory: "128Mi"
+              cpu: "100m"
 ---
 apiVersion: cloud.google.com/v1
 kind: BackendConfig
@@ -87,11 +87,11 @@ spec:
           imagePullPolicy: Always
           resources:
             limits:
-              memory: "512Mi"
-              cpu: "200m"
-            requests:
               memory: "256Mi"
-              cpu: "200m"
+              cpu: "100m"
+            requests:
+              memory: "128Mi"
+              cpu: "100m"
           env:
             - name: USERS_PATH
               value: "http://users-service"
@@ -160,11 +160,11 @@ spec:
           imagePullPolicy: Always
           resources:
             limits:
-              memory: "512Mi"
-              cpu: "200m"
-            requests:
               memory: "256Mi"
-              cpu: "200m"
+              cpu: "100m"
+            requests:
+              memory: "128Mi"
+              cpu: "100m"
           env:
             - name: USERS_PATH
               value: "http://users-service"
@@ -231,11 +231,11 @@ spec:
           imagePullPolicy: Always
           resources:
             limits:
-              memory: "512Mi"
-              cpu: "200m"
-            requests:
               memory: "256Mi"
-              cpu: "200m"
+              cpu: "100m"
+            requests:
+              memory: "128Mi"
+              cpu: "100m"
           env:
             - name: USERS_PATH
               value: "http://users-service"
