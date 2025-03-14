@@ -35,6 +35,10 @@ El sistema se basa en una arquitectura de microservicios, con los siguientes com
 ├── deployment # Archivos para el despliegue en la plataforma GCP
 │   ├── k8s-base-layer-deployment.yaml
 │   ├── k8s-ingress-deployment.yaml
+│   ├── k8s-clouddevscardsproducer-serviceaccount.yaml
+│   ├── k8s-componentes-entrega3.yaml
+│   ├── k8s-mail-serviceaccount.yaml
+│   ├── k8s-true-native-deployment.yaml
 │   └── k8s-new-services-deployment.yaml
 |
 ├── mails # Funciones para el envio de correos
