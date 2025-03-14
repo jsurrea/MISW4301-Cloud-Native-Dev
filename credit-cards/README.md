@@ -159,10 +159,12 @@ Actualiza el estado de una tarjeta de crédito.
 - **Cuerpo:**
   ```json
   {
-    "RUV": "registro único de verificación",
-    "createdAt": "fecha de creación",
-    "transactionIdentifier": "valor único definido por el cliente",
-    "status": "APROBADA | RECHAZADA"
+    "data": {
+      "RUV": "registro único de verificación",
+      "createdAt": "fecha de creación",
+      "transactionIdentifier": "valor único definido por el cliente",
+      "status": "APROBADA | RECHAZADA"
+    }
   }
   ```
 - **Respuestas:**
@@ -196,16 +198,6 @@ Limpia completamente la base de datos del servicio.
       "msg": "Todos los datos fueron eliminados"
     }
     ```
-
-## Pruebas
-
-Para ejecutar las pruebas unitarias, usa:
-
-```bash
-pytest --cov-fail-under=70 --cov=src --cov-report=html
-```
-
-Esto generará un informe de cobertura en HTML en el directorio `htmlcov`. Abre el archivo `index.html` en tu navegador para ver el reporte.
 
 ## Otras Características
 
