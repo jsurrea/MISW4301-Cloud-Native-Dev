@@ -1,7 +1,7 @@
 from .base_command import BaseCommand
 from ..session import Session
 from ..models import User, StatusEnum
-from ..errors import NotFound, BadRequest
+from ..errors import NotFound, BadRequest, Unauthorized
 
 class UpdateUser(BaseCommand):
     def __init__(self, id, data):
@@ -40,6 +40,10 @@ class UpdateUser(BaseCommand):
         if status not in StatusEnum.__members__:
             session.close()
             raise BadRequest()
+        
+        if status != StatusEnum.VERIFICADO:
+            session.close()
+            raise Unauthorized()
         
         if not isinstance(dni, str) and dni != None:
             session.close()

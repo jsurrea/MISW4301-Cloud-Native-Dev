@@ -1,7 +1,7 @@
 from .base_command import BaseCommand
-from ..errors import BadRequest, NotFound
+from ..errors import BadRequest, NotFound, Unauthorized
 from ..session import Session
-from ..models import User
+from ..models import User, StatusEnum
 import bcrypt
 import uuid
 from datetime import datetime, timedelta
@@ -31,6 +31,10 @@ class GenToken(BaseCommand):
         if not is_correct:
             session.close()
             raise NotFound()
+        
+        if user.status != StatusEnum.VERIFICADO:
+            session.close()
+            raise Unauthorized()
         
         utc = timezone('UTC')
 
