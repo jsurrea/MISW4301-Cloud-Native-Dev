@@ -19,7 +19,7 @@ spec:
     spec:
       containers:
         - name: users
-          image: us-central1-docker.pkg.dev/s202511-proyecto-grupo2/container-registry-s202511-proyecto-grupo2/users:1.0
+          image: us-central1-docker.pkg.dev/s202511-proyecto-grupo2/container-registry-s202511-proyecto-grupo2/users:2.0
           ports:
             - containerPort: 3000
           imagePullPolicy: Always
@@ -58,6 +58,18 @@ spec:
                   key: name
             - name: USERS_PATH
               value: "http://users-service"
+            - name: VERIFICATION_PROVIDER_URL
+              value: "http://34.54.224.122/native/verify"
+            - name: EMAIL_PATH
+              value: "http://mail-service/mail/send-email"
+            - name: SECRET_TOKEN
+              valueFrom:
+                secretKeyRef:
+                  name: truenative-secret
+                  key: SECRET_TOKEN
+            - name: USER_WEBHOOK_URL
+              value: "http://34.54.224.122/users/verification-callback"
+
 ---
 apiVersion: cloud.google.com/v1
 kind: BackendConfig
