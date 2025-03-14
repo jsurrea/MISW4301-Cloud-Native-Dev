@@ -59,7 +59,7 @@ spec:
             - name: USERS_PATH
               value: "http://users-service"
             - name: VERIFICATION_PROVIDER_URL
-              value: "http://34.54.224.122/native/verify"
+              value: "http://service-truenative/native/verify"
             - name: EMAIL_PATH
               value: "http://mail-service/mail/send-email"
             - name: SECRET_TOKEN
@@ -68,7 +68,7 @@ spec:
                   name: truenative-secret
                   key: SECRET_TOKEN
             - name: USER_WEBHOOK_URL
-              value: "http://34.54.224.122/users/verification-callback"
+              value: "http://users-service/users/verification-callback"
 
 ---
 apiVersion: cloud.google.com/v1
