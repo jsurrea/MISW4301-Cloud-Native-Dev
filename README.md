@@ -23,12 +23,28 @@ El sistema se basa en una arquitectura de microservicios, con los siguientes com
 ├── README.md
 ├── config.yaml
 ├── docker-compose.yml
+├── mail_secrets_template.yaml # Contiene el template de los secretos para el funcionamiento del correo
 ├── secrets_template.yaml # Contiene el template de los secretos para que todos los pods declaren sus variables de entorno
+├── secrets_truenative_template.yaml # Contiene el template de los secretos de trueNative
+├── .github/workflows # Carpeta con los workflows definidos para las pruebas
 │
+├── imagenes # Carpeta con las imagenes de la documentación
+│   ├── entrega2
+│   └── entrega3
+|
 ├── deployment # Archivos para el despliegue en la plataforma GCP
 │   ├── k8s-base-layer-deployment.yaml
 │   ├── k8s-ingress-deployment.yaml
 │   └── k8s-new-services-deployment.yaml
+|
+├── mails # Funciones para el envio de correos
+│   ├── consumer
+│   └── producer
+|
+├── polling # Función para realizar el polling
+│   ├── README.md
+│   ├── main.py
+│   └── requirements.txt
 │
 ├── offers # Microservicio de ofertas
 │   ├── Dockerfile
@@ -106,6 +122,19 @@ Dentro del archivo `secrets_template.yaml` se tienen las siguientes variables de
 - port: El número de puerto a través del que se comunican los servicios con la BD.
 - name: El nombre de la base de datos.
 
+Dentro del archivo `mail_secrets_template.yaml` se tienen las siguientes variables de entorno declaradas. Su objetivo es configurar ciertas variables para el correcto funcionamiento del servicio de correo.
+
+- MAILJET_API_KEY: Llave del API de MAILJET.
+- MAILJET_SECRET_KEY: Llave secreta de MAILJET.
+- LOCATION_ID: Identificador de la localización del proyecto (ej. us-central1).
+- PROJECT_ID: Identificador del proyecto.
+- QUEUE_ID: Identificador de la cola de mensajes.
+
+Dentro del archivo `secrets_truenative_template.yaml` se tienen las siguientes variables de entorno declaradas. Su objetivo es configurar el servicio de TrueNative.
+
+- SECRET_TOKEN: Token secreto de TrueNative.
+
+
 ## Ejecución en Local
 
 El sistema se ejecuta localmente utilizando Docker Compose, lo que permite desplegar los microservicios de la Entrega 1 simultáneamente. Para iniciar el entorno, ejecutar:
@@ -134,19 +163,21 @@ kubectl apply -f k8s-ingress-deployment.yaml
 
 Esto levantará los microservicios en el cluster de Kubernetes y el ingress que permitirá el enrutamiento hacia los endpoints de cada uno de los microservicios y de los requerimientos funcionales.
 
+Por ultimo, hay que desplegar la función de polling en GCP. Para esto puede seguir las instrucciones especificadas en el README.md de la carpeta de `polling`.
+
 ## Uso
 
 Cada microservicio expone un conjunto de APIs que permiten interactuar con sus funcionalidades. Para más información sobre los endpoints y ejemplos de uso, revisar la documentación específica de cada microservicio en sus respectivos `README.md`.
 
 ## Pruebas
 
-Cada microservicio incluye pruebas unitarias utilizando `pytest`. Para ejecutarlas, ingresar a la carpeta del microservicio correspondiente y ejecutar:
+Cada microservicio hasta la segunda entrega incluye pruebas unitarias utilizando `pytest`. Para ejecutarlas, ingresar a la carpeta del microservicio correspondiente y ejecutar:
 
 ```bash
 pytest --cov-fail-under=70 --cov=src
 ```
 
-Esto asegurará que el código cumple con un mínimo del 70% de cobertura de pruebas.
+Esto asegurará que el código (hasta la entrega 2) cumple con un mínimo del 70% de cobertura de pruebas.
 
 ## Otras características
 
