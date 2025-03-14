@@ -54,7 +54,7 @@ metadata:
   annotations:
     cloud.google.com/backend-config: '{"default": "truenative-config"}'
 spec:
-  type: LoadBalancer
+  type: NodePort
   selector:
     app: truenative
   ports:
