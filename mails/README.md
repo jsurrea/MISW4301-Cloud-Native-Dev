@@ -31,7 +31,7 @@ Inicialmente, es necesario cargar la función de consumo a Cloud Run:
 
 ```bash
 cd consumer
-gcloud functions deploy consumidor-correo --entry-point process_email_task --runtime python39 --trigger-http --allow-unauthenticated --memory 128Mi --region us-central1 --timeout 60 --min-instances 0 --max-instances 1 --service-account "clouddevs-mail-producer@s202511-proyecto-grupo2.iam.gserviceaccount.com" --set-env-vars RESEND_API_KEY=<llave válida de Resend>
+gcloud functions deploy consumidor-correo --entry-point process_email_task --runtime python39 --trigger-http --allow-unauthenticated --memory 128Mi --region us-central1 --timeout 60 --min-instances 0 --max-instances 1 --service-account "clouddevs-mail-producer@s202511-proyecto-grupo2.iam.gserviceaccount.com" --set-env-vars MAILJET_API_KEY=<llave válida de MailJet>, MAILJET_SECRET_KEY=<llave secreta válida de MailJet>
 ```
 
 Cabe resaltar que se debe tener ya configurada una *service account* de Google Cloud y se le deben haber asignado los permisos correspondientes de edición de colas y conexión IAM. Así mismo, debe existir una cola en Cloud Tasks ya creada, a donde puedan llegar las tareas generadas por el productor.
@@ -41,7 +41,8 @@ A continuación, configure las variables de entorno en un archivo `mail_secrets_
 - `LOCATION_ID`: "us-central1"
 - `PROJECT_ID`: "s202511-proyecto-grupo2"
 - `QUEUE_ID`: "cola-clouddevs-correo"
-- `RESEND_API_KEY`: Una llave válida generada desde el perfil de Resend
+- `MAILJET_API_KEY`: Una llave pública válida generada desde el perfil de MailJet
+- `MAILJET_SECRET_KEY`: Una llave pública válida generada desde el perfil de MailJet
 
 Finalmente, ejecute los siguientes comandos para realizar el despliegue en GCP:
 
