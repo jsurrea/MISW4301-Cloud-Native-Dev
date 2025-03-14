@@ -15,6 +15,7 @@ user-management:
   folder: users
   authors:
     - d.escalante
+    - d.villarg
 post-management:
   folder: posts
   authors:
@@ -45,5 +46,13 @@ rf-004:
     - d.villarg
 rf-005:
   folder: rf-005
+  authors:
+    - d.escalante
+mails:
+  folder: mails
+  authors:
+    - n.rincon4
+polling:
+  folder: polling
   authors:
     - d.escalante
