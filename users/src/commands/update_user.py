@@ -41,10 +41,6 @@ class UpdateUser(BaseCommand):
             session.close()
             raise BadRequest()
         
-        if status != StatusEnum.VERIFICADO:
-            session.close()
-            raise Unauthorized()
-        
         if not isinstance(dni, str) and dni != None:
             session.close()
             raise BadRequest()
