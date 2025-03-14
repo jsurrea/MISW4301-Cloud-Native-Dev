@@ -48,7 +48,7 @@ class CreateCreditCard(BaseCommand):
             raise BadRequest()
 
         try:
-            expire_at_datetime = datetime.strptime(self.expirationDate, "%m/%y")
+            expire_at_datetime = datetime.strptime(self.expirationDate, "%y/%m")
             expire_at_datetime = expire_at_datetime.replace(day=1)
             if expire_at_datetime.tzinfo is None:
                 expire_at_datetime = expire_at_datetime.replace(tzinfo=timezone.utc)
